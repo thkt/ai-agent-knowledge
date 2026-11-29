@@ -40,6 +40,7 @@ pstack は、Cursor の公式プラグインのリポジトリで公開されて
 | 引き渡す前に、実コードを壊して確かめる | 生成した skill を、次の agent と同じ手順で一度たどる。性質を破る仮の変更を実コードに入れ、skill が検出することを確かめる。一度も走らせていない verify skill は下書きである | 原文に記述がある |
 | 図は、判断する人の言葉で描く | `statechart` は、TLA+ のモデルを TLC で検査し、Mermaid の状態遷移図にする。状態と矢印のラベルは、変数名やコードの名前ではなく、読み手が見るものの言葉で書く | 原文に記述がある。矢印は20本以下を目安とする |
 | 破る状態と、そこへの最短の経路を示す | 規則を破る状態に印を付け、各規則について最短の経路を報告する。規則が破れたら、その規則を外して TLC を走らせ直す | 原文に記述がある |
+| 状態をまとめても、違反が起きる条件を読み取れるようにする | 図の1つの状態にまとめたモデル状態の一部だけが規則を破ると、図には `mayBreak` と出る。どの条件で違反するかが判断に必要なら、その違いが見えるように状態を分ける | [状態のまとめ方と印の意味](https://github.com/cursor/plugins/blob/0b46ec399d55f2829e88822998f53b84944837d3/pstack/skills/statechart/SKILL.md#pick-the-chart)に記述がある |
 | モデルを疑う | モデルがコードを表す場合、見つかった経路を実コードで、テストか実際の再現として1手ずつたどる。バグが起きなければ、モデルが間違っていると考える | 原文に記述がある |
 
 ## 限界
@@ -60,11 +61,14 @@ pstack は、Cursor の公式プラグインのリポジトリで公開されて
 | 事象の順序は TLA+ で確かめる | [state-machine-check-in-app-language.md](../knowledge/state-machine-check-in-app-language.md) は、Java を入れずに、アプリの言語で状態を全列挙する形を題材で確かめた。「いつか必ず起こる」性質は、その形の対象外である |
 | モデルを疑い、経路を実コードで再現する | 同じページで、モデルから作った経路で手書きの実装を動かした。状態ごとの最短経路だけでは実装の欠陥を拾えず、遷移ごとの経路で拾えた |
 
+同じ機能を変更のたびに検査するなら、モデルと検査条件に加えて、状態や操作に読み手の言葉で名前を付ける view と、図を作り直すコマンドを、そのリポジトリの検証用スキルに残せる。たとえば取消処理なら、「取消を要求した」と「停止が完了した」を図で区別する。次の agent は同じ区別で図を作り直し、違反が出た順番を実装でも試せる。これは手元での適用案である。
+
 ## 照合の結果
 
 - **照合した主張：** 「考え方と根拠」と「限界」の各行は、右の列に挙げた原文に記述がある。
 - **動かしていないもの：** pstack、TLC、`statechart` のスクリプト。
-- **読んでいないもの：** `maintain-formal-verification-skill`、`create-verification-skill`、`statechart/references/render.md`、`docs/guide/` の各章、README の残りの節。第7章は [pstack-overnight-and-self-starting-loops.md](pstack-overnight-and-self-starting-loops.md) で照合した。
+- **初回の照合で読んでいないもの：** `maintain-formal-verification-skill`、`create-verification-skill`、`statechart/references/render.md`、`docs/guide/` の各章、README の残りの節。第7章は [pstack-overnight-and-self-starting-loops.md](pstack-overnight-and-self-starting-loops.md) で照合した。
+- **追加照合（2026-11-24）：** `statechart` の本文と[描画手順](https://github.com/cursor/plugins/blob/0b46ec399d55f2829e88822998f53b84944837d3/pstack/skills/statechart/references/render.md)を読んだ。TLC の実行と SVG の生成は試していない。実アプリを操作する `create-verification-skill` は[別の記事](claude-code-team-verification.md)で照合した。
 - **読めなかったもの：** スレッド内で作者がリンクした `@mattyp` の投稿2件。ログインを求められ、本文を取得できなかった。
 
 ## 照合の手順
