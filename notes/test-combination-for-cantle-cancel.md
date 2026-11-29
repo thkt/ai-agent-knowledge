@@ -21,6 +21,100 @@
 
 基準は、[検証手法は、先に壊した実装でテストを測り、生き残りから必要になった順に入れる](../knowledge/measure-tests-before-adding-practices.md) に従う。手法を選ぶ前に、今のテストがどの壊し方を拾うかを測る。拾えない壊し方が出たら、それを拾える最も軽い手法を足す。
 
+## 回帰テスト、モデル検査、定理証明の選び方（2026-11-24 追記）
+
+TLA+ や Quint と Lean の使い分けを考えるときは、「今のテストがすべて通っても、何がまだ分からないか」を一文にする。次の表は、開発者の職種で手法を分けるという見方を、手元の事例に照らして考えたもの。Quint を使った #207 の試行結果は次節に記す。[きっかけになった投稿](https://x.com/mizchi/status/2125116972392456694)
+
+| 残る問い | 選ぶ手法と、分かる範囲 |
+| --- | --- |
+| 以前に壊れた順序で、実装が期待どおりに応答するか | 回帰テストでその順序を再現する。たとえば監視プロセスの終了通知と取消の順序だけを入れ替え、終了前の取消は「取消」、終了後の取消は「時間切れ」になるかを実装に問う。[feedback-loop #207](https://github.com/thkt/feedback-loop/issues/207) |
+| まだ例にしていない順序で規則が破れるか | 状態と事象をモデルにし、反例に至る手順を探す。#207 では XState で有限の状態を列挙し、モデルと実装を照合する計画。Quint も状態遷移を調べる候補になる。結果を読むときは、探索した範囲と、実装でもその手順を確かめたかを区別する。[XState での検証例](../knowledge/state-machine-check-in-app-language.md)・[Quint 公式](https://quint.sh/) |
+| 入力の大きさに上限を置かず、規則が成り立つと言えるか | Lean で前提と性質を書き、証明する。通知の題材では、XState でクライアント5つまで調べた後、Lean の Veil で「各クライアントへの表示は1回まで」をクライアント数を決めずに証明できた。[同じ題材での検証結果](../knowledge/state-machine-proof-in-lean-veil.md) |
+
+証明を実行中のソフトウェアにどう結び付けるかも、別に決める。テスト選択を扱う feedback-loop #212 は、Lean のモデルで選び漏れに関する性質を証明し、小さい入力を列挙して TypeScript の実装と照合する計画である。証明した判定関数を製品でも使いたければ、その関数を Lean で実装し、TypeScript から呼ぶ方法もある。手元の試作では後者を実行できた。証明の対象は渡された入力に対する判定までで、呼び出す側が正しい入力を用意したかは別途確かめる。[feedback-loop #212](https://github.com/thkt/feedback-loop/issues/212)・[Lean の関数を TypeScript から呼んだ記録](../knowledge/lean-function-from-typescript.md)
+
+### Quint で取消と時間切れを試す（2026-11-24）
+
+feedback-loop #207 のうち、監視プロセスが時間切れで終了する場合をモデルにした。起動後に受け取る事象は、利用者の取消（高々1回）、終了通知 `exit(78)`、パイプが閉じた通知 `close` の3種類に絞った。検査する規則は「先に取消を受け付けたら取消、それ以外は時間切れを伝える」。モデルでは受信履歴から期待値を求め、起動側が返す結果と比べる。[実行したモデル](cancel.qnt)・[Issue の期待値](https://github.com/thkt/feedback-loop/issues/207)
+
+| モデル | Quint のシミュレーションで観測した結果 |
+| --- | --- |
+| 現行の挙動を写した `current` | `exit(78) → cancel → close` の3手で規則に違反した。終了通知の後でも取消を記録するため、最後に取消を返した。 |
+| 終了通知の後は取消で結果を変えない `fixed` | 同じ3手で時間切れを返した。100回の実行で違反は0件。取消が先の経路を52回、終了通知が先で取消が続く経路を30回、取消なしの経路を18回通った。 |
+
+**再現手順。** `cancel.qnt` があるディレクトリで次を実行する。1回目の `run` は反例を表示して異常終了するのが期待値。2回目は3種類の経路をそれぞれ何回通ったかも表示する。
+
+```sh
+npx --yes --package=@informalsystems/quint@0.33.0 quint typecheck cancel.qnt
+npx --yes --package=@informalsystems/quint@0.33.0 quint run cancel.qnt --backend=typescript --seed=42 --max-samples=100 --max-steps=3 --step=current --invariant=correct
+npx --yes --package=@informalsystems/quint@0.33.0 quint run cancel.qnt --backend=typescript --seed=42 --max-samples=100 --max-steps=3 --step=fixed --invariant=correct --witnesses early late alone
+```
+
+今回は既知の不具合をモデルで再現した。回数は固定した seed での探索結果で、実環境の発生率は測っていない。シグナル送信や OS のパイプ処理は省いており、TypeScript 実装との照合、モデルチェッカーでの全探索、定理証明は行っていない。
+
+### 同じモデルを TLC で全探索する（2026-11-24 追試）
+
+Quint 0.33.0 の `verify --backend=tlc` で、同じ `cancel.qnt` の不変条件 `correct` を検査した。条件は「結果が確定したとき、最初の事象が取消なら取消、それ以外なら時間切れ」である。Quint は Apalache 0.62.1 でモデルを TLA+ に変換し、TLC が到達可能な状態を探索した。Java は Temurin 21、TLC のワーカーは1つにした。
+
+| モデル | TLC の結果 |
+| --- | --- |
+| 現行の挙動を写した `current` | `exit78 → cancel → close` の3手で期待値が時間切れ、実際の結果が取消になった。反例を発見して終了コード1で停止した時点で、探索待ちが2状態残っていた。 |
+| 修正案 `fixed` | 初期状態を含む8種類の状態に到達し、探索待ちが0になった。すべての到達状態で条件が成り立ち、終了コードは0だった。 |
+
+先ほどの100回のシミュレーションでは、抽出した経路で違反を探した。今回の修正モデルでは、終了後に何度同じ状態にとどまっても新しい状態は増えず、TLC は手数の上限を設けずに探索を終えた。この結果が保証するのは、取消が高々1回で監視プロセスが時間切れになる、というモデル内の規則である。TypeScript 実装と OS の挙動は今回も検査していない。
+
+Java を使える環境で、次の2回を個別に実行する。作業ディレクトリには [cancel.qnt](cancel.qnt) を置く。
+
+```sh
+echo '{"workers":1}' > tlc.json
+npx --yes --package=@informalsystems/quint@0.33.0 quint verify cancel.qnt --backend=tlc --tlc-config=tlc.json --step=current --invariant=correct
+npx --yes --package=@informalsystems/quint@0.33.0 quint verify cancel.qnt --backend=tlc --tlc-config=tlc.json --step=fixed --invariant=correct
+```
+
+### #207 で通常の回帰テストとモデル検査を比べる（2026-11-24）
+
+Quint と TypeScript の結果が食い違ったのは、Quint を使ったから見つけられたのか。同じ実装、同じ3経路、同じ期待値で、経路を手書きした場合と XState から生成した場合を試した。対象は [feedback-loop の commandRunner（188087f）](https://github.com/thkt/feedback-loop/blob/188087f8a4ff47ad18cff0f4f571a7526bf46a1a/src/command.ts)。Node.js の子プロセスをイベントエミッターに置き換え、実装が登録したハンドラーに終了コード 78 の exit、SIGTERM による取消、close を順に届けた。結果は、例外の型と取消メッセージで判定した。
+
+| 入力順序 | 期待値 | 手書きの回帰テスト | XState の経路を再生 | Quint の履歴を再生（先の試行） |
+| --- | --- | --- | --- | --- |
+| 取消 → 終了 → close | 取消 | 取消 | 取消 | 取消 |
+| 終了 → 取消 → close | 時間切れ | **取消** | **取消** | **取消** |
+| 終了 → close | 時間切れ | 時間切れ | 時間切れ | 時間切れ |
+
+手書きのテストでは各行に期待値を直接書いた。XState 6.0.0-beta.3 では「先に取消を受けた」「先に終了した」を別の状態にし、`getSimplePaths` が終状態までに生成した3経路を実装に渡した。Quint では仕様モデルの履歴に記録された最終結果を期待値に使った。3方式で共通なのは、本物の結果判定を通すことと、正しい順序を独立に定めたことである。OS がどの順序をどれだけの頻度で届けるかは測っていない。
+
+**#207 の判断。** 既知の欠陥の修正には、終了通知と取消の順序だけを入れ替えた回帰テストで足りる。Issue 全体では終了コード 79 の扱い、終状態、シグナルとタイマーの副作用まで検査したい。現時点では合意済みの XState を軸に、その範囲まで実装と照合するのが妥当だと考える。今回の8状態・3経路では、Quint が追加で検出した実装の欠陥はなかった。Quint への切り替えを再検討するなら、同じ規則・事象・副作用までモデルを広げ、どの違反を拾うか、規則を一つ変えたとき何か所を直すかを比べる。この範囲での比較と CI の維持費の測定はまだ行っていない。
+
+### #207 の終了理由を everystate で実行ログと照合する（2026-11-29）
+
+採取済みのログから、どの時点で実装が仕様と食い違ったかを特定できるか試した。TLA+ で表した規則は「起動側が取消を先に受けたら取消、監視プロセスの終了通知 `exit(78)` を先に受けたら時間切れを伝える」。修正前後の `commandRunner` を実行し、子プロセスの通知と取消シグナルを模擬して順序を固定した。初期状態、先に届いた事象、後に届いた事象、`close` とその後に呼び出し元が受け取った終了理由の4行を JSONL に記録した。照合には `everystate@0.4.1` の `everystate conform -json -trace run.jsonl Race.tla` を使った。[#207 の規則](https://github.com/thkt/feedback-loop/issues/207)・[everystate のログ照合](https://github.com/mattzcarey/everystate#check-the-code-against-the-model)
+
+| 起動側が受け取った順序 | 期待する終了理由 | [修正前（188087f）](https://github.com/thkt/feedback-loop/blob/188087f/src/command.ts) | [修正後（65bb96a）](https://github.com/thkt/feedback-loop/blob/65bb96a/src/command.ts) |
+| --- | --- | --- | --- |
+| 取消 → `exit(78)` → `close` | 取消 | 取消（一致） | 取消（一致） |
+| `exit(78)` → 取消 → `close` | 時間切れ | 取消（不一致） | 時間切れ（一致） |
+
+修正前の不一致では、事象の順序を記録した3行目までは仕様に合っていた。4行目で初めて、期待値 `timeout` に対して観測値が `cancel` だと分かった（終了コード20）。対照として、修正後のログの終了理由だけを `timeout` から `cancel` に書き換えても、同じ行で不一致になった。そこから終了理由の項目だけを消すと、`close` を含む4行すべてが一致した（終了コード0）。
+
+この2経路の再発防止には既存の回帰テストで足りる。CI で起きた一度の失敗を後から調べる用途なら、起動側が受けた事象の順序と、呼び出し元に伝えた終了理由を一緒に記録すると、この違反を照合できる。今回確かめたのは通知順序を制御した実行で、実際の CI ログでの診断や OS 上での発生頻度は未検証である。
+
+### feedback-loop で検証ツールを選ぶとき
+
+[feedback-loop #259](https://github.com/thkt/feedback-loop/issues/259) で検証対象を選ぶときは、まず「何が起きたら利用者が困るか」と「今のテストで何が分からないか」を一文ずつ書く。次に、その問いに答える方法を選ぶ。
+
+| 確かめたいこと | 最初の候補 | 結果の読み方 |
+| --- | --- | --- |
+| 既知の入力や事象の順序で実装が正しく応答するか | 既存の TypeScript テストに回帰例を足す | 実装の答えを直接確かめられる。#207 の終了前と終了後の取消はこの形で区別できた |
+| 入力の組み合わせが多く、違反する具体例を見つけたい | fast-check で入力を生成する | 規則に違反する入力を探し、失敗例を縮められる。生成範囲と期待値の定義が必要になる |
+| 複数の状態を通る操作列を、TypeScript 実装にも渡したい | XState で許される遷移を記述し、経路を生成する | モデルと実装の応答を各手で比較できる。戻りの遷移や副作用を拾うかは、経路と観測項目の選び方による |
+| 独立した仕様を実行し、反例の履歴を実装で再生したい | Quint のシミュレーション（TypeScript バックエンド） | Java は不要。見つけた反例は再生できるが、試行で違反が出なくても未探索の経路は残りうる |
+| 有限モデルの到達可能な全状態で規則が成り立つか | Quint + TLC | 今回は Java を使って8状態を全探索した。モデルが現実の入力や実装を正しく表すかは別に確認する |
+| 入力サイズや主体数に上限を置かずに規則を示したい | Lean。状態機械の証明では Veil も候補になる | 前提と不変条件を定めて証明する。モデルを証明して TypeScript と照合する方法と、証明した関数を実際に呼ぶ方法では、保証が及ぶコードが異なる。[Lean で手続き的プログラムの証明が書けるようになった（井上亜星）](https://speakerdeck.com/inoueasei/slide-aa115490-ea99-4286-9de2-40794f4e861f) |
+
+**導入負担。** 空のディレクトリで npm のインストールスクリプトを無効にして測ったところ、XState 6.0.0-beta.3、@xstate/test 2.0.0-beta.1、fast-check 4.10.2 を合わせた node_modules は約9.4 MiB、Quint CLI 0.33.0 は約41 MiB だった。後者に Java と Apalache は含まない。この値はインストール後の容量で、CI の実行時間や保守の手間は測っていない。
+
+[#207](https://github.com/thkt/feedback-loop/issues/207) では既知の順序を回帰テストに固定し、それ以外の順序と副作用を XState で照合する方針を採った。開発環境や CI に Java を加えずに進められる。[#212](https://github.com/thkt/feedback-loop/issues/212) が扱うのは、変更の影響が届くテストを選び漏らさないという規則である。こちらは Lean のモデルで証明し、小さい入力を列挙して TypeScript 実装と照合する計画。#259 のほかの候補も、通常のテストで十分ならそこで判断を終える。
+
 ## 今の実装とテスト
 
 実装は、同じセッションの依頼が実行中かを `session.controller` で持つ（手元の資料：[src/acp.ts](https://github.com/thkt/cantle/blob/495ed43/src/acp.ts#L140-L161)）。
