@@ -1,19 +1,20 @@
-# 壊れ方ごとに検証の道具を選ぶ、という整理と、Rust 向けの選択肢（2026-12）
+# 壊れ方ごとに検証の道具を選ぶ、という整理と、Rust および TypeScript 向けの選択肢（2026-12）
 
-@cu30rry_ の投稿をきっかけに、壊れ方と道具の対応、投稿への留保、TLC が重い場合の Rust 向けの選択肢を整理した。手元では試していない。検証もしていない。
+@cu30rry_ の投稿をきっかけに、壊れ方と道具の対応、投稿への留保、TLC が重い場合の Rust 向けの選択肢と、TypeScript 向けの分担を整理した。手元では試していない。検証もしていない。
 
 ## TL;DR
 
 - 投稿の整理は、順序の不具合は TLA+/TLC、入力の不具合は PBT または SMT、メモリや範囲外は実装のコードに対する Kani/CBMC、規模に依らず成り立つことは Lean/Coq、API の誤用は型と構造、最大の落とし穴はモデルとコードのずれ、という対応である。
 - ただし、どれも検証範囲に上限がある。PBT は無作為の入力を試すだけで証明ではない。通るのは「書いた仕様どおりか」までで、仕様が誤っていればそのまま通る。ずれへの対策を投稿者の skill を毎日回すことに置くのは宣伝に寄り、仕様とコードを機械的につなぐ方が堅い。
 - TLC（Java）が重いなら、実装のコードは Kani、並行の手順は stateright、という組み合わせが、Rust で閉じて試しやすい。Quint は TypeScript に近い書き方で、`quint run` によるシミュレーションの既定の実行エンジンは 2026-02 の v0.31.0 から Rust である。Apalache は TLA+ を記号的に解くが、JVM で動く。
+- TypeScript では、構文の禁止は ast-grep、ありえない状態の排除は型、振る舞いの確認は fast-check、設計の検査は Quint、という4層に落とせる。UI やワークフローが状態機械なら、経路の列挙は公式では `@xstate/graph` ではなく `xstate/graph` を使う。Dafny から JavaScript を出すことはできるが、既存の TypeScript には向かない。実装のコードを直接検査する、Kani に相当する定番の有界検査器は見当たらなかった。
 - この頁は未検証の考察である。定義やコマンドの基本事実は公式資料で確かめた。ハーネスへの採否は書いていない。
 
 | 項目 | 内容 |
 | --- | --- |
 | 出典 | [@cu30rry_ の X の投稿](https://x.com/cu30rry_/status/2128100114942345285)（2026-12-02 21:13 JST。投稿 ID から算出） |
 | 考察日 | 2026-12-03 |
-| 考察の材料 | 上の投稿、このリポジトリの既存の頁、Kani・stateright・Quint・Apalache・TLC の公式資料または一次資料 |
+| 考察の材料 | 上の投稿、このリポジトリの既存の頁、Kani・stateright・Quint・Apalache・TLC、および ast-grep・fast-check・xstate/graph・Dafny・TypeScript ハンドブックの公式資料または一次資料 |
 | 検証 | なし。挙げた道具を、手元のハーネスや題材では回していない |
 
 ## 投稿の対応
@@ -75,6 +76,15 @@ TLC が実行順をすべて調べるのは、プロセス数などを小さく�
 | ずれへの対策は、仕様とコードを機械的につなぐことである。LLM による定期的な見直しは補助に過ぎない | 推測 | 投稿の対策（pstack の skill を毎日回す）は宣伝に寄る、という読みである。機械的なつなぎ方の効果は未照合 |
 | TLC の既定は幅優先で、安全性質の反例は最短の手順で出る | 手元の資料 | Learn TLA+ と、Yu, Manolios, Lamport の論文の記述である。活性性質には留保がある |
 | Rust で閉じるなら、実装のコードは Kani、並行の手順は stateright が試しやすい | 推測 | 公式の位置づけからの候補である。手元では回していない |
+| TypeScript では、構文の禁止は ast-grep、ありえない状態の排除は型、振る舞いの確認は fast-check、設計の検査は Quint、と分担できる | 推測 | 公式の位置づけを並べた候補である。4層を組み合わせては回していない |
+| ast-grep は、禁止したい構文の形を規則として書ける。証明にはならない | 手元の資料 | 公式は TypeScript を組み込み言語とし、`pattern` や `not` / `has` で構文の形を書ける、と説明する。特定の規則を手元で回してはいない |
+| 判別共用体と `never` による網羅確認で、ありえない状態を型として書けなくできる | 手元の資料 | TypeScript 公式の Narrowing が、`switch` の `default` で値を `never` に代入すると未処理の場合を型エラーにする、と書く |
+| fast-check の `commands` は、無作為の操作列でモデルと実装を比べられる。証明ではない | 手元の資料 | 公式の Model based testing の説明である。PBT が証明でないことは、上の留保と同じである |
+| Quint の仕様から fast-check の `commands` を書き起こせば、仕様と実装のずれを拾える | 推測 | 公式の機能ではない。公式が勧めるつなぎ方は、`quint run --mbt` によるトレース再生である。Quint Connect の公式の案内は Rust 向けである |
+| Quint の `quint verify` は、既定が Apalache、`--backend tlc` で TLC を選べる。活性性質は TLC 向きである | 手元の資料 | 公式の Model Checkers と FAQ の記述である。Apalache の活性性質の支持は部分的で、実験的である。デッドロックの既定の報告は未照合 |
+| 状態機械の UI やワークフローの経路列挙は、`xstate/graph` を使う。`@xstate/graph` は非推奨である | 手元の資料 | 公式の Graph & Paths の記述である。全列挙は既存の知識頁で確かめている |
+| Dafny は JavaScript に翻訳できるが、既存の TypeScript を直接検査する道具ではない | 手元の資料と推測 | 公式の参照マニュアルが JavaScript を翻訳先の一つとして挙げる。既存コードへの不向きは照合者の読みである |
+| TypeScript の実装を直接検査する、Kani に相当する定番の有界検査器は見当たらない | 推測 | 2026-12-03 時点で公式の一次資料を探した所見である。無いことの証明ではない |
 
 ## Rust 向けの選択肢
 
@@ -100,22 +110,63 @@ TLC が実行順をすべて調べるのは、プロセス数などを小さく�
 
 Rust で閉じたいなら、実装のコードは Kani、並行の手順は stateright、という組み合わせが軽くて試しやすい、と考える。これは採否の判断ではなく、候補の整理である。
 
+## TypeScript 向けの分担
+
+同じ「壊れ方ごとに選ぶ」を TypeScript に落とすと、次の4層に分けられる。これは採否の判断ではなく、候補の整理である。使い方の網羅は公式ドキュメントに任せる。手元では、この4層を組み合わせては回していない。取消の題材では、すでに Quint のモデルを書いている（[cancel.qnt](cancel.qnt)、[test-combination-for-cantle-cancel.md](test-combination-for-cantle-cancel.md)）。
+
+### ast-grep
+
+[ast-grep](https://ast-grep.github.io/) は、抽象構文木の形を規則として書き、禁止したい書き方を機械的に見つける道具である。公式の[言語一覧](https://ast-grep.github.io/reference/languages)は TypeScript を組み込み言語として挙げ、[規則の書き方](https://ast-grep.github.io/guide/rule-config)は `pattern` や `not` / `has` で構文の形を書ける、と説明する。たとえば `$EXPR as any` のような型アサーションや、`switch` に `never` への代入による網羅確認が無い形を、構文のパターンとして禁止する、といった使い方が考えられる。証明にはならない。エージェントが書いたコードを、安くはじくポカヨケである（照合者の読み）。`as any` や網羅確認の欠落を探す規則を、手元で書いて回してはいない（未照合）。
+
+### 型
+
+判別共用体（discriminated unions）と、`never` を使った網羅確認で、ありえない状態を型として書けなくする。TypeScript 公式の [Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#exhaustiveness-checking) は、`switch` の `default` で値を `never` に代入すると、未処理の場合が残ったときに型エラーになる、と書く。証明ではないが、実行前に防げる範囲としてはいちばん安上がりである（照合者の読み）。これは投稿が「API の誤用は型と構造」と置く位置づけと重なる。
+
+### fast-check
+
+[fast-check](https://fast-check.dev/) は、TypeScript 向けのプロパティベーステストのライブラリである。無作為の入力で性質を試すだけで、証明ではない（上の「PBT は証明ではない」を見る）。加えて公式の [Model based testing](https://fast-check.dev/docs/advanced/model-based-testing/) は、`commands` で操作の列を無作為に作り、`modelRun`（または非同期の `asyncModelRun`）で簡略化したモデルと実装を同じ操作列で走らせて比べる、と書く。モデルは実装の写しではなく、簡略化した表現であるべきだ、とも書く。
+
+Quint の仕様から、操作に対応する `commands` を人手で書き起こせば、仕様と実装のずれを拾う手がかりになる、と考える。これは公式の機能ではなく、推測である。公式が勧める仕様とコードのつなぎ方は、[Model-based Testing](https://quint.sh/docs/model-based-testing) にある。`quint run --mbt` で仕様から実行記録（トレース）を出し、実装側のドライバで再生する。専用ライブラリの Quint Connect は、公式の案内では Rust 向けである。TypeScript 向けの接続ライブラリの有無と成熟度は、この頁では確かめていない（未照合）。
+
+### Quint
+
+[Quint](https://quint.sh/docs/quint) は、公式の [FAQ](https://quint.sh/faq) が、構文は TypeScript と関数型言語に着想した書き方であり、TypeScript が読めれば Quint の仕様も読める、と書く。生の TLA+ を直接書くより軽い、という位置づけである（照合者の読み。上の Quint の節も見る）。
+
+設計の検査は `quint verify` で行う。公式の [Model Checkers](https://quint.sh/docs/model-checkers) と [CLI](https://quint.sh/docs/quint) によれば、既定のバックエンドは Apalache、`--backend tlc` で TLC を選べる。どちらも互換のある OpenJDK が要る。Apalache は有界の記号的検査で、`--max-steps`（既定は 10）までの実行を調べ、不変条件（安全性質）を見る。活性性質（liveness）の支持は部分的である。活性性質を見るなら、公式の [FAQ](https://quint.sh/faq) は `quint verify --backend=tlc` を使う、と書く。Apalache の活性性質の支持は実験的で、誤った結果を出すことがある、という警告も CLI にある。
+
+「デッドロックと活性を、Apalache でも TLC でも同じように調べられる」とは書かない。行き止まり（デッドロック）を Quint の既定で報告するかは、公式資料では確認できなかった（未照合）。安全性質は不変条件、活性性質は時間論理の性質、という公式の分け方に従う。
+
+### XState の経路列挙
+
+UI やワークフローが状態機械なら、XState で書いて経路を列挙できる。公式の [Graph & Paths](https://stately.ai/docs/xstate/v5/graph) は、グラフのユーティリティは本体の `xstate` に含まれ、`xstate/graph` から import する、古い `@xstate/graph` は非推奨である、と書く。`getSimplePaths` は循環しない経路をすべて、`getShortestPaths` は各状態へ至る最短の経路を返す。すでに [state-machine-check-in-app-language.md](../knowledge/state-machine-check-in-app-language.md) で、TLA+ と TLC を入れずに全列挙できることを手元で確かめている。
+
+### Dafny と、欠けているもの
+
+本格的に証明してから実行ファイルを出したい場合、[Dafny の参照マニュアル](https://dafny.org/dafny/DafnyRef/DafnyRef) は JavaScript を翻訳先の一つとして挙げる。ただし検査するのは Dafny で書いたプログラムであり、既存の TypeScript を直接検査する道具ではない。既存の TypeScript コードには実用的でない、と考える（照合者の読み。手元では試していない）。
+
+Rust における Kani のように、TypeScript の実装を直接検査する定番の有界モデル検査器は、2026-12-03 時点で公式の一次資料を探しても見当たらなかった。無いことの証明ではなく、探した範囲での所見である。
+
 ## 既存頁との関係
 
 | 頁 | この頁との違い |
 | --- | --- |
-| [PR #46](https://github.com/thkt/ai-agent-knowledge/pull/46) の `notes/formal-methods-dst-fuzzing-as-verifiers.md`（未マージ） | 形式手法・DST・ファジングを、agent が回す検証器の候補として名前で押さえる。壊れ方ごとの対応や、Rust 向けの選択肢は書いていない。まだ main に無いため、相対リンクにはしていない |
+| [PR #46](https://github.com/thkt/ai-agent-knowledge/pull/46) の `notes/formal-methods-dst-fuzzing-as-verifiers.md`（未マージ） | 形式手法・DST・ファジングを、agent が回す検証器の候補として名前で押さえる。壊れ方ごとの対応や、Rust および TypeScript 向けの選択肢は書いていない。まだ main に無いため、相対リンクにはしていない |
 | [formal-methods-playbook-mizchi.md](../sources/formal-methods-playbook-mizchi.md) | Z3 と TLA+ の使い分けを照合している。Kani や stateright は対象外である |
-| [state-machine-check-in-app-language.md](../knowledge/state-machine-check-in-app-language.md) | TLA+ と TLC を入れず、アプリの言語（XState）で全列挙できることを、手元で確かめた判断である。この頁は未検証の選択肢の整理である |
+| [state-machine-check-in-app-language.md](../knowledge/state-machine-check-in-app-language.md) | TLA+ と TLC を入れず、アプリの言語（XState の `xstate/graph`）で全列挙できることを、手元で確かめた判断である。TypeScript 向けの分担では、UI やワークフローの経路列挙としてこの頁を引く |
 | [state-machine-proof-in-lean-veil.md](../knowledge/state-machine-proof-in-lean-veil.md)、[lean-proofs-in-products.md](../knowledge/lean-proofs-in-products.md)、[lean-function-from-typescript.md](../knowledge/lean-function-from-typescript.md) | Lean で規模を決めずに示す、証明が通っても定理が欲しい性質かは人が決める、証明した関数を TypeScript から呼ぶ、という検証済みの記録である |
 | [formal-verification-intent-poteto.md](../sources/formal-verification-intent-poteto.md) | 検証はある意図への一致を保証するが、その意図が正しいかは保証しない、と整理する |
 | [pstack-formal-verification.md](../sources/pstack-formal-verification.md) | pstack の skill の照合である。ずれ対策として毎日回す、という投稿の置き方の一次資料側である |
-| [test-combination-for-cantle-cancel.md](test-combination-for-cantle-cancel.md) | 取消の題材で Quint のモデルを書いた記録である。Kani や stateright は書いていない |
+| [test-combination-for-cantle-cancel.md](test-combination-for-cantle-cancel.md) | 取消の題材で Quint のモデルを書いた記録である。Kani や stateright、ast-grep、fast-check の組み合わせは書いていない |
 
 ## 確かめていないこと
 
 - Kani、stateright、Quint、Apalache を、手元の題材で回したときの時間や、見つけられる欠陥。
 - 実装のコードは Kani、並行の手順は stateright、という組み合わせが、手元のハーネスに合うか。
+- TypeScript 向けの4層（ast-grep、型、fast-check、Quint）を、手元の題材で組み合わせたときの効果。
+- ast-grep で `as any` や、`switch` に `never` による網羅確認が無い形を禁止する規則を、手元で書いて回したときの結果。
+- Quint の仕様から fast-check の `commands` を書き起こしたときの、ずれの見つけやすさ。
+- `quint run --mbt` のトレースを TypeScript の実装で再生したときの効果。TypeScript 向けの Quint Connect 相当の成熟度。
+- 行き止まり（デッドロック）を、Quint の `quint verify` が既定で報告するか。
 - 仕様とコードを、実行記録の照合や仕様からのテスト生成で機械的につないだときの効果。
 - 投稿が勧める「毎日 skill を回す」運用が、ずれをどの程度見つけるか。
 - 今インストールできる Quint の CLI で、`quint run` の既定のバックエンドが今も Rust か。
@@ -125,3 +176,5 @@ Rust で閉じたいなら、実装のコードは Kani、並行の手順は sta
 - 挙げた道具のいずれかを、手元の題材で 1 回回したとき。結果は `knowledge/` に書く。
 - [PR #46](https://github.com/thkt/ai-agent-knowledge/pull/46) の形式手法のノートがマージまたは改訂されたとき。
 - Quint の既定のバックエンドや、Kani の既定の検査項目が変わったとき。
+- TypeScript の実装を直接検査する、定番の有界モデル検査器が出たとき。
+- Quint Connect が TypeScript 向けに公式サポートされたとき、または `xstate/graph` の案内が変わったとき。
