@@ -16,7 +16,7 @@
 | 公開日 | 記事 2026-11-25。投稿 2026-12-01 |
 | 照合日 | 2026-12-03 |
 | 照合した範囲 | 投稿の本文、添付画像4枚、記事の本文。SWE-sweep の2つの数字は、[Gemini 4 Neon の発表](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)（2026-11-18、最終更新 2026-11-23）と照合した。Theo や Flavio Copes の観察、SimpleBench のトークン数と金額、画像が引く developer guide の本文は見ていない |
-| この資料を根拠にした Issue | 作成後に追記する |
+| この資料を根拠にした Issue | [thkt/cantle-eval#29](https://github.com/thkt/cantle-eval/issues/29)（指示の3点セット、別モデルの検証役、1回あたりのコストを比較仮説として測る） |
 
 ## 中心の主張
 
@@ -50,7 +50,7 @@
 - 検証役を、作業役と別のモデルで、前の会話を持たない状態にする場合と、同じモデルにする場合
 - コストを、トークン単価ではなく、1回の回答または合格した実行あたりで比べる場合
 
-詳細は、この資料を根拠にした Issue（作成後に追記する）に書く。
+詳細は [thkt/cantle-eval#29](https://github.com/thkt/cantle-eval/issues/29) に書いた。
 
 ## 関連する既存の頁
 
