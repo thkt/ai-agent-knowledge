@@ -1,6 +1,6 @@
 # Makarevych「How to write and test agent skills with evals」の考え方と根拠（2026-10）
 
-この記事が示す agent skill の作り方と検証の考え方を、根拠と照合した結果とあわせてまとめる。自分たちが採用した判断ではない。
+この記事が示す agent skill の作り方と検証の考え方を、根拠と照合した結果とあわせてまとめる。2026-12-03 に、後から読んだ Verheyden の記事で新たに加わった評価の観点を追記した。自分たちが採用した判断ではない。
 
 ## TL;DR
 
@@ -8,6 +8,8 @@
 - skill ごとに adherence と effect の2つを、自分のモデルと環境で測る。
 - 引用はすべて実在した。abstract と合わない数値が2件、原文より強く書かれた箇所が4点あった。
 - 手元では、自作の31 skill のうち3つが、90日のあいだ一度も読み込まれていなかった。
+- 後から読んだ Verheyden の記事は、routing を skill 内の reference ファイルと、新しい skill を足したあとの共存まで測ること、制約ごとの採点、効率の指標、モデル更新時の skill なし baseline の再実行を加える。
+- その3つの未読み込みは、まず読み込みを記録して routing を測る理由になる。quality はよく使う skill から、skill なしと比べる（未実施）。
 
 | 項目 | 内容 |
 | --- | --- |
@@ -17,6 +19,7 @@
 | 照合日 | 2026-11-13 |
 | 照合した範囲 | 引用の実在、arXiv の abstract に載る数値、arXiv 以外の出典の本文、手元のハーネスでの再現 |
 | この記事を根拠にした Issue | [thkt/dotclaude#781](https://github.com/thkt/dotclaude/issues/781)（rules の要素の effect を測れるかを 1 要素の pilot で確かめる） |
+| 追加の出典 | [How to evaluate an agent skill](https://x.com/lotte_verheyden/status/2127786615129206801)（X の Article、Lotte Verheyden、公開日 2026-12-01、照合日 2026-12-03。本文と図5点） |
 
 ## 中心の主張
 
@@ -113,6 +116,49 @@ GitHub の編集履歴から取得した各 Issue の初稿を渡し、実装前
 
 同じ不具合に関する2件を各条件1回だけ試した結果である。#260 は78の扱いが明確でも、他の終了コードについては条件の読み方が分かれた。仕様がすべて明確な案件で余計な質問が増えるか、ほかの案件でも曖昧さを見つけやすくなるかは未確認である。
 
+## Verheyden「How to evaluate an agent skill」の追加（2026-12-03 追記）
+
+上の節がすでに扱う、adherence と effect の区別、skill なし・skill・length control の比較、routing の成功率に対して、後から読んだ記事が加える点だけを書く。自分たちが採用した判断ではない。
+
+| 項目 | 内容 |
+| --- | --- |
+| 出典 | [How to evaluate an agent skill](https://x.com/lotte_verheyden/status/2127786615129206801)（X の Article） |
+| 著者 | Lotte Verheyden（@lotte_verheyden） |
+| 公開日 | 2026-12-01 |
+| 照合日 | 2026-12-03 |
+| 照合した範囲 | 記事の本文と、本文に含まれる図5点。記事がリンクする Langfuse のドキュメント、academy、GitHub 上の skill リポジトリの現状は見ていない |
+
+記事は、skill の評価を prompt の評価と同じにしてはならないと書く。根拠は2つである。skill は progressive disclosure を使い、agent は最初に frontmatter だけを持ち、必要と判断したときだけ SKILL.md や他のファイルを読む。また、skill に切り出すこと自体が、常に context に置く一文では足りないほど振る舞いが複雑だという判断を含む。
+
+routing と quality を分けて測る、という立て付けは既存の頁と同じである。routing はすべての skill を使える状態で、適切な skill が選ばれるかを見る。quality は skill を強制して使い、skill なし、または直前の版と比べる。length control の arm はこの記事には無い。
+
+### 既存の頁に無い点
+
+| 考え方 | 記事が挙げる根拠 | 照合の結果 |
+| --- | --- | --- |
+| skill の内部でも、どの reference ファイルを読むかを測る | 大きい skill は SKILL.md に核と案内を置き、手順は references/ に分ける。dataset の各件に、入力の prompt、環境、読むべきファイルを置き、trace に残ったファイルの読み込みを code の evaluator で照合する。図には、Langfuse の skill のファイル構成と、読むべきファイルを expected_output に置く dataset の例がある | 本文と図は一致する。図のファイル名と、公開リポジトリの現状が一致するかは未照合である |
+| 新しい skill を足すと、既存の skill の routing が変わることがある | 候補が増えると注意を奪い合う。すべての skill を使える状態で routing を再実行する。図は、新しい skill が既存の skill への経路を奪う様子を示す | 本文と図は一致する。奪い合いが起きた実測は、この記事には無い |
+| 品質は制約ごとに採点する。やり直せる作業は pass@k、失敗の影響が大きい作業は pass^k を使う | 一つの総合点にまとめると、どの制約が壊れたか分からない。agent が反復できる作業は k 回のうち1回成功すればよい。本番の移行や compliance の確認は、k 回のすべてで成功することを求める | 本文の提案である。採点方法の比較試験は無い |
+| 品質が良く見えても、実行の摩擦は残ることがある | 強いモデルは壊れた指示から回復する。そのため、ツールのエラー率、回避の割合、成功した実行に限った token・ターン数・時間、誤った routing の費用を追う。著者の CLI skill では、存在しないフラグの指定が 25%、「No server URL found」の再試行が実行の 90% で起き、いずれも SKILL.md の2行の修正で直ったと書く | 指標の定義は本文にある。25% と 90%、2行で直ったという値は著者の手元の観察で、実験自体は未照合である |
+
+回避の割合の例として、記事は、skill が勧める CLI を捨てて curl や Web 検索に切り替えることを挙げる。費用の比較は成功した実行に限る。失敗した実行は、途中で打ち切られるため安く見えやすい、と書く。誤った routing の費用は、余分な token、待ち時間、劣化した成果として、どの失敗から直すかを決める材料にする。
+
+記事が勧める順番は次のとおりである。
+
+1. 使える skill、context への読み込み、読んだファイルを trace に残す
+2. trace を読んで、失敗の傾向を把握する（error analysis）
+3. 先に routing の eval を足す。skill が読まれなければ、他の指標は解釈できない
+4. error analysis を材料に、成果と実行過程の eval を足す
+5. モデルを更新したら、skill なしの baseline を再実行する。新しいモデルは古い skill の内容を吸収することがあり、その skill は削除できる
+
+記事は、読み込みの記録を Langfuse の skill 管理に任せられると書く。製品の紹介であり、この頁では手順の根拠としては使わない。
+
+### 手元への当てはめ
+
+既存の観測では、自作の31 skill のうち3つが、90日のあいだ一度も読み込まれていなかった。また [thkt/dotclaude#748](https://github.com/thkt/dotclaude/pull/748) では、SKILL.md から参照される reference を reviewer agent が自分から Read した run は 0/30 だった。記事の「先に読み込みを記録し、routing を skill 間と skill 内のファイルまで測る」は、この2つの観測に対応する。
+
+始め方の案は次のとおりである。hook で skill の読み込みを記録し、まず routing を測る。quality の評価は、よく使う skill を2〜3個に絞り、skill なしの実行と比べる。この始め方は未実施である。
+
 ## 照合の手順
 
 1. 記事の本文を `xr article https://x.com/sermakarevich/status/2112198653469241856` で取得する。
@@ -123,9 +169,13 @@ GitHub の編集履歴から取得した各 Issue の初稿を渡し、実装前
 6. model による skill の呼び出しは、transcript の JSONL から `"name":"Skill","input":{"skill":"<name>"` を探し、tool_use の id で重複を除いて数える。
 7. 人が打った呼び出しは、`<command-name>/<name></command-name>` で別に数える。
 8. agent の frontmatter による読み込みは、`Base directory for this skill: <~/.claude の絶対パス>/skills/<name>` を含む transcript で数える。6〜8 のどれにも現れない skill を未使用とする。
+9. 追加の出典の本文を、X の Article（https://x.com/lotte_verheyden/status/2127786615129206801）から取得する。
+10. 記事に含まれる図（progressive disclosure、skill のファイル構成、dataset item、新しい skill による経路の変化）を本文と照らす。リンク先のドキュメントと GitHub リポジトリは開いていない。
 
 ## 見直す条件
 
 - arXiv の新しい版で abstract の数値が変わったとき。SWE-Skills-Bench と Rethinking は記事の公開後に改訂されている
 - thkt/dotclaude#1054 で変更前後の成果と実行過程を比較し、課題の選び方や採点基準について新しい観察が得られたとき
 - Claude Code の skill の読み込み方（listing の常駐、自動選択、agent の preload）が変わったとき
+- Verheyden の記事が改訂されたとき
+- 手元で skill の読み込み記録と routing の評価を始め、新しい観察が得られたとき
