@@ -74,7 +74,7 @@ oxc-project/oxc-factory は、Oxc プロジェクトの「ソフトウェア工�
 
 ### マージの履歴
 
-マージ済み PR 81 件の、作者とマージした者を見た。工場の GitHub App（oxc-captain、初期は oxc-guard）がマージしたものは 8 件あった。
+マージ済み PR 81 件の、作者とマージした者を見た。工場の GitHub App（oxc-captain。2026-12-01 の #9 は oxc-guard）がマージしたものは 8 件あった。
 
 | PR | ブランチ | マージ日 | 中身 |
 | --- | --- | --- | --- |
