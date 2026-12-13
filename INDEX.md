@@ -208,6 +208,7 @@ apple/container の実験はホストのどこまで見えるか、Docker Sandbo
 手元で操作を再現するなら Dia と macOS の接続手順、結果を人に見せるなら T3 Code のグラフ表示を参照する。
 ログの集計では結果と一緒に読めた行数を返すと、入力の取りこぼしに気づける。
 
+- 検証　[scout で資料を探すときの Brave と Parallel の使い分け](knowledge/scout-search.md)
 - 検証　[Claude Code と Codex から Dia と macOS を操作する](knowledge/dia-and-macos-apps-via-mcp.md)
 - 検証　[T3 Code の ACP 返信にグラフを表示する](knowledge/charts-in-acp-agent-replies.md)
 - 検証　[Cantle のログ集計で入力例と解釈できた行数を示す](knowledge/cantle-code-mode-log-aggregation.md)

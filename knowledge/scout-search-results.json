@@ -1,0 +1,962 @@
+{
+  "known": [
+    {
+      "query": "tokio select macro cancellation safety",
+      "target": "Tokio select! マクロ公式リファレンス",
+      "brave": {
+        "rank": 1,
+        "urls": [
+          "https://docs.rs/tokio/latest/tokio/macro.select.html",
+          "https://importstatic.com/rust/tokio-select-cancellation-safety",
+          "https://rustify.rs/glossary/select",
+          "https://docs.rs/tokio/latest/src/tokio/macros/select.rs.html",
+          "https://developerlife.com/2024/07/10/rust-async-cancellation-safety-tokio/"
+        ]
+      },
+      "parallel": {
+        "rank": 1,
+        "urls": [
+          "https://docs.rs/tokio/latest/tokio/macro.select.html",
+          "https://codeloopback.dev/articles/tokio-select-macro",
+          "https://importstatic.com/rust/tokio-select-cancellation-safety",
+          "https://github.com/tokio-rs/tokio/blob/master/tokio/src/macros/select.rs",
+          "https://www.ayushdoesdev.in/blog/tokio-cancellation-safety-select-futures"
+        ]
+      },
+      "rust": {
+        "rank": null,
+        "urls": [
+          "https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/echoCancellation",
+          "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select_listboxes",
+          "https://developer.mozilla.org/en-US/docs/Web/API/XRSession/select_event"
+        ]
+      }
+    },
+    {
+      "query": "serde field attributes deserialize_with",
+      "target": "Serde Field attributes 公式ページ",
+      "brave": {
+        "rank": 1,
+        "urls": [
+          "https://serde.rs/field-attrs.html",
+          "https://kolulu23.github.io/serde-rs.github.io/attributes/field-attrs/",
+          "https://stackoverflow.com/questions/46753955/how-to-transform-fields-during-deserialization-using-serde",
+          "https://serde.rs/variant-attrs.html",
+          "https://deepwiki.com/serde-rs/serde/3.2-attribute-system"
+        ]
+      },
+      "parallel": {
+        "rank": 1,
+        "urls": [
+          "https://serde.rs/field-attrs.html",
+          "https://github.com/serde-rs/serde-rs.github.io/blob/master/_src/field-attrs.md",
+          "https://github.com/serde-rs/serde/blob/master/serde_derive/src/internals/attr.rs",
+          "https://levelup.gitconnected.com/rust-custom-serde-fields-deserialization-d446d4240943",
+          "https://github.com/serde-rs/serde/pull/1623"
+        ]
+      },
+      "rust": {
+        "rank": 1,
+        "urls": [
+          "http://serde.rs/field-attrs.html",
+          "https://users.rust-lang.org/t/serde-deserialize-with-in-generic-struct-field/106411/2",
+          "https://users.rust-lang.org/t/serde-deserialize-with-in-generic-struct-field/106411",
+          "https://users.rust-lang.org/t/help-serde-field-attribute-deserialize-with/54091",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/field-sizing"
+        ]
+      }
+    },
+    {
+      "query": "rust lang tracking issue async closures 62290",
+      "target": "rust-lang/rust issues/62290",
+      "brave": {
+        "rank": 1,
+        "urls": [
+          "https://github.com/rust-lang/rust/issues/62290",
+          "https://rust-lang.github.io/rfcs/3668-async-closures.html",
+          "https://github.com/rust-lang/rfcs/blob/master/text/3668-async-closures.md",
+          "https://dev-doc.rust-lang.org/beta/unstable-book/language-features/async-closure.html",
+          "https://github.com/rust-lang/rust/pull/127097"
+        ]
+      },
+      "parallel": {
+        "rank": 1,
+        "urls": [
+          "https://github.com/rust-lang/rust/issues/62290",
+          "https://github.com/rust-lang/rfcs/blob/master/text/3668-async-closures.md",
+          "https://rust-lang.github.io/rfcs/3668-async-closures.html?highlight=3668",
+          "https://github.com/rust-lang/rust/pull/132706",
+          "https://github.com/rust-lang/rust/issues/128129"
+        ]
+      },
+      "rust": {
+        "rank": null,
+        "urls": [
+          "https://doc.rust-lang.org/beta/nightly-rustc/rustc_lint/async_closures/static.CLOSURE_RETURNING_ASYNC_BLOCK.html",
+          "https://blog.rust-lang.org/inside-rust/2024/08/09/async-closures-call-for-testing/",
+          "https://github.com/rust-lang/rust/issues/27578",
+          "https://github.com/rust-lang/rust/issues/91285",
+          "https://github.com/rust-lang/rust/issues/117587"
+        ]
+      }
+    },
+    {
+      "query": "react strictmode useeffect runs twice issue 24502",
+      "target": "facebook/react issues/24502",
+      "brave": {
+        "rank": 1,
+        "urls": [
+          "https://github.com/react/react/issues/24502",
+          "https://stackoverflow.com/questions/72238175/why-useeffect-running-twice-and-how-to-handle-it-well-in-react",
+          "https://sentry.io/answers/react-useeffect-running-twice/",
+          "https://fixdevs.com/blog/react-useeffect-runs-twice/",
+          "https://www.iloveblogs.blog/fix/why-useeffect-running-twice-and-how-to-handle-it-well-in-react"
+        ]
+      },
+      "parallel": {
+        "rank": 1,
+        "urls": [
+          "https://github.com/react/react/issues/24502",
+          "https://github.com/facebook/react/issues/24502",
+          "https://react.dev/reference/react/useEffect",
+          "https://github.com/reactwg/react-18/discussions/18",
+          "https://github.com/facebook/react/issues/24455"
+        ]
+      },
+      "rust": {
+        "rank": null,
+        "urls": [
+          "https://www.techiediaries.com/react-18-useeffect/",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/React_accessibility",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/React_getting_started",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/React_resources",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Super_called_twice"
+        ]
+      }
+    },
+    {
+      "query": "Python ソート 安定性 ソート HOWTO",
+      "target": "docs.python.org 日本語 sorting HOWTO",
+      "brave": {
+        "rank": 1,
+        "urls": [
+          "https://docs.python.org/ja/3/howto/sorting.html",
+          "https://papanda925.com/?p=3004",
+          "https://qiita.com/zaki858/items/c34537ec71e7c03a38e1",
+          "https://knuth256.com/ja/2021/08/12/python-%e3%82%bd%e3%83%bc%e3%83%88%e3%81%ae%e5%ae%89%e5%ae%9a%e6%80%a7/",
+          "https://www.nct9.ne.jp/m_hiroi/light/pyalgo06.html"
+        ]
+      },
+      "parallel": {
+        "rank": null,
+        "urls": [
+          "https://docs.python.org/3/howto/sorting.html",
+          "https://knuth256.com/ja/2021/08/12/python-%E3%82%BD%E3%83%BC%E3%83%88%E3%81%AE%E5%AE%89%E5%AE%9A%E6%80%A7",
+          "https://jp-seemore.com/iot/python/10026",
+          "https://dev.classmethod.jp/articles/python-data-sorting",
+          "https://gumi.ink/ja/posts/2026-12-02-stable-sort-and-tie-breakers"
+        ]
+      },
+      "rust": {
+        "rank": 1,
+        "urls": [
+          "https://docs.python.org/ja/3.8/howto/sorting.html",
+          "https://docs.python.org/ja/3.6/howto/sorting.html",
+          "https://docs.python.org/ja/3.9/howto/sorting.html",
+          "https://docs.python.org/ja/3.10/howto/sorting.html",
+          "https://docs.python.org/ja/3.7/howto/sorting.html"
+        ]
+      }
+    },
+    {
+      "query": "TypeScript satisfies 演算子 4.9 リリースノート",
+      "target": "TypeScript 4.9 公式リリースノートまたは公式発表",
+      "brave": {
+        "rank": 1,
+        "urls": [
+          "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+          "https://zatsuzen.org/articles/typescript-satisfies-operator",
+          "https://nakamuuu.blog/typescript-satisfies/",
+          "https://deflis.hatenablog.com/entry/2023/06/02/185358",
+          "https://devlog.neton.co.jp/develop/typescript/about_typescript_4-9/"
+        ]
+      },
+      "parallel": {
+        "rank": 1,
+        "urls": [
+          "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9",
+          "https://3chome.net/typescript-satisfies",
+          "https://friendlyuser.github.io/posts/tech/2026/typescript_satisfies_operator",
+          "https://blog.openreplay.com/typescript-satisfies-operator",
+          "https://www.pg-fl.jp/program/tips/ts_satisfies.htm"
+        ]
+      },
+      "rust": {
+        "rank": null,
+        "urls": [
+          "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Multiplication",
+          "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Addition",
+          "https://ja.wikipedia.org/wiki/TypeScript",
+          "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Comma_operator",
+          "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Subtraction"
+        ]
+      }
+    },
+    {
+      "query": "Anthropic introducing Claude Code GitHub Actions",
+      "target": "Anthropic Claude Code GitHub Actions 公式ドキュメントまたは発表・公式リポジトリ",
+      "brave": {
+        "rank": 1,
+        "urls": [
+          "https://github.com/anthropics/claude-code-action",
+          "https://code.claude.com/docs/en/github-actions",
+          "https://www.reddit.com/r/github/comments/1loicty/how_we_made_claude_code_free_in_github_actions/",
+          "https://wotai.co/blog/claude-code-github-actions",
+          "https://github.com/anthropics/claude-code-action/releases"
+        ]
+      },
+      "parallel": {
+        "rank": 1,
+        "urls": [
+          "https://code.claude.com/docs/en/github-actions",
+          "https://code.claude.com/docs/en/github-actions-cloud-providers",
+          "https://github.com/anthropics/claude-code-action",
+          "https://www.anthropic.com/news/claude-4",
+          "https://docs.anthropic.com/en/docs/claude-code/github-actions"
+        ]
+      },
+      "rust": {
+        "rank": null,
+        "urls": [
+          "https://azure.microsoft.com/en-us/blog/introducing-claude-opus-4-5-in-microsoft-foundry/",
+          "https://en.wikipedia.org/wiki/GitHub_Copilot",
+          "https://developer.mozilla.org/en-US/docs/MDN/Community/Our_repositories",
+          "https://en.wikipedia.org/wiki/List_of_large_language_models",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Introducing_complete_toolchain"
+        ]
+      }
+    },
+    {
+      "query": "OpenAI introducing codex research preview",
+      "target": "OpenAI Introducing Codex 公式発表",
+      "brave": {
+        "rank": 1,
+        "urls": [
+          "https://openai.com/index/introducing-codex/",
+          "https://github.com/openai/codex",
+          "https://openai.com/index/codex-security-now-in-research-preview/",
+          "https://x.com/OpenAI/status/1923416740073033873?lang=en",
+          "https://en.wikipedia.org/wiki/OpenAI_Codex"
+        ]
+      },
+      "parallel": {
+        "rank": 1,
+        "urls": [
+          "https://openai.com/blog/introducing-codex",
+          "https://www.techmonitor.ai/digital-economy/ai-and-automation/openai-introduces-codex",
+          "https://x.com/OpenAI/status/1923416740073033873",
+          "https://fullbytedeveloper.com/blog/codex-cloud-research-preview-2025",
+          "https://www.theverge.com/ai-artificial-intelligence/668469/openais-next-low-key-research-preview-is-codex-an-ai-coding-agent"
+        ]
+      },
+      "rust": {
+        "rank": 1,
+        "urls": [
+          "https://openai.com/index/introducing-codex",
+          "https://en.wikipedia.org/wiki/OpenAI_Codex",
+          "https://community.openai.com/t/introducing-codex-plugin-for-claude-code/1378186",
+          "https://openai.com/index/introducing-gpt-4-5/",
+          "https://openai.com/index/introducing-operator/"
+        ]
+      }
+    },
+    {
+      "query": "Attention Is All You Need Vaswani",
+      "target": "Attention Is All You Need 原論文 arXiv または NeurIPS",
+      "brave": {
+        "rank": 1,
+        "urls": [
+          "https://arxiv.org/abs/1706.03762",
+          "https://papers.neurips.cc/paper/7181-attention-is-all-you-need.pdf",
+          "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need",
+          "https://papers.nips.cc/paper/7181-attention-is-all-you-need",
+          "https://dl.acm.org/doi/10.5555/3295222.3295349"
+        ]
+      },
+      "parallel": {
+        "rank": 1,
+        "urls": [
+          "https://proceedings.neurips.cc/paper/7181-attention-is-all-you-need",
+          "https://research.google/pubs/attention-is-all-you-need/",
+          "https://arxiv.org/abs/1706.03762?file=1706.03762&spm=a2c6h.13046898.publish-article.24.def76ffaSDH2Rs",
+          "https://proceedings.neurips.cc//paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf",
+          "https://arxiv.org/html/1706.03762"
+        ]
+      },
+      "rust": {
+        "rank": null,
+        "urls": [
+          "https://en.wikipedia.org/wiki/Ashish_Vaswani",
+          "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Variables",
+          "https://en.wikipedia.org/wiki/Transformer_(deep_learning)",
+          "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/b"
+        ]
+      }
+    },
+    {
+      "query": "SWE-bench Can Language Models Resolve Real-World GitHub Issues",
+      "target": "SWE-bench 原論文 arXiv または OpenReview",
+      "brave": {
+        "rank": 1,
+        "urls": [
+          "https://arxiv.org/abs/2310.06770",
+          "https://github.com/swe-bench/SWE-bench",
+          "https://openreview.net/forum?id=VTF8yNQM66",
+          "https://www.swebench.com/original.html",
+          "https://arxiv.org/html/2310.06770.pdf"
+        ]
+      },
+      "parallel": {
+        "rank": 5,
+        "urls": [
+          "https://proceedings.iclr.cc/paper_files/paper/2024/hash/edac78c3e300629acfe6cbe9ca88fb84-Abstract-Conference.html",
+          "https://www.swebench.com/original.html",
+          "https://proceedings.iclr.cc/paper_files/paper/2024/file/edac78c3e300629acfe6cbe9ca88fb84-Paper-Conference.pdf",
+          "https://github.com/SWE-bench/SWE-bench",
+          "https://arxiv.org/abs/2310.06770"
+        ]
+      },
+      "rust": {
+        "rank": null,
+        "urls": [
+          "https://en.wikipedia.org/wiki/AI_agent_benchmark",
+          "https://github.com/SWE-bench/SWE-bench",
+          "https://paperswithcode.com/paper/swe-bench-can-language-models-resolve-real",
+          "https://github.com/SZU-AdvTech-2023/036-SWE-bench-Can-Language-Models-Resolve-Real-World-GitHub-Issues-",
+          "https://huggingface.co/papers/2310.06770"
+        ]
+      }
+    }
+  ],
+  "explore": [
+    {
+      "queries": [
+        "AI coding assistants developer productivity studies",
+        "AI coding assistants slower experienced developers METR",
+        "GitHub Copilot randomized trial software developers productivity"
+      ],
+      "objective": "Find primary empirical studies on coding assistant productivity including gains and slowdowns. Prefer original study reports over news and commentary.",
+      "criteria": [
+        "作業時間短縮の実測",
+        "作業時間増加の実測",
+        "実業務での完了件数の実測",
+        "自己評価と実測の比較"
+      ],
+      "B1": {
+        "evidenceRanks": [
+          5,
+          4,
+          5,
+          4
+        ],
+        "results": [
+          {
+            "url": "https://arxiv.org/html/2602.03593v1",
+            "status": "取得",
+            "sha256": "735d5274054fdef3de389cc57fbf69168146a7194254b3948e9766d075576fe6"
+          },
+          {
+            "url": "https://dl.acm.org/doi/10.1145/3706599.3706670",
+            "status": "403",
+            "sha256": ""
+          },
+          {
+            "url": "https://dl.acm.org/doi/10.1145/3786583.3786848",
+            "status": "403",
+            "sha256": ""
+          },
+          {
+            "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study",
+            "status": "取得",
+            "sha256": "9ad7c23768d62ad6e769fe678bc0e3a20f8b451701e2b3a4c4e52cd8c05d1cb6"
+          },
+          {
+            "url": "https://arxiv.org/html/2605.23135v1",
+            "status": "取得",
+            "sha256": "eb0a9d44687022f2d058353d7abc0acc58927e3ce5bf443b6cc10c2409294e27"
+          }
+        ]
+      },
+      "P1": {
+        "evidenceRanks": [
+          4,
+          4,
+          4,
+          null
+        ],
+        "results": [
+          {
+            "url": "https://pubsonline.informs.org/doi/10.1287/mnsc.2025.00535",
+            "status": "403",
+            "sha256": ""
+          },
+          {
+            "url": "https://ieeexplore.ieee.org/abstract/document/11121676",
+            "status": "ナビのみ",
+            "sha256": ""
+          },
+          {
+            "url": "https://dl.acm.org/doi/10.1145/3832783.3834386",
+            "status": "403",
+            "sha256": ""
+          },
+          {
+            "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2026/11/analysis_icse.pdf",
+            "status": "取得",
+            "sha256": "dd87a705397a4244e48856052156e8658dac80e17fa60ae4cfbc89f3673f8f9b"
+          },
+          {
+            "url": "https://ieeexplore.ieee.org/document/11458664",
+            "status": "空",
+            "sha256": ""
+          }
+        ]
+      },
+      "B3": {
+        "evidenceRanks": [
+          3,
+          2,
+          null,
+          2
+        ],
+        "results": [
+          {
+            "url": "https://arxiv.org/html/2602.03593v1",
+            "status": "取得",
+            "sha256": "735d5274054fdef3de389cc57fbf69168146a7194254b3948e9766d075576fe6"
+          },
+          {
+            "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study",
+            "status": "取得",
+            "sha256": "9ad7c23768d62ad6e769fe678bc0e3a20f8b451701e2b3a4c4e52cd8c05d1cb6"
+          },
+          {
+            "url": "https://arxiv.org/html/2302.06590v1",
+            "status": "取得",
+            "sha256": "4abcf3aa98e2c5f887b22621d0244e5d24f1b9b4cd13682a62268cb202936a5d"
+          },
+          {
+            "url": "https://dl.acm.org/doi/10.1145/3706599.3706670",
+            "status": "403",
+            "sha256": ""
+          },
+          {
+            "url": "https://www.ibm.com/think/news/does-ai-make-coding-faster-metr-study",
+            "status": "取得",
+            "sha256": "49150fa69132c31c039768a23e2f386ebd0bc3aa6d38dc6734b09acb90310f72"
+          }
+        ]
+      },
+      "P3": {
+        "evidenceRanks": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "results": [
+          {
+            "url": "https://dl.acm.org/doi/full/10.1145/3744916.3787811",
+            "status": "403",
+            "sha256": ""
+          },
+          {
+            "url": "https://ieeexplore.ieee.org/document/11458664",
+            "status": "空",
+            "sha256": ""
+          },
+          {
+            "url": "https://pubsonline.informs.org/doi/10.1287/mnsc.2025.00535",
+            "status": "403",
+            "sha256": ""
+          },
+          {
+            "url": "https://pubsonline.informs.org/doi/10.1287/mnsc.2025.00535?journalCode=mnsc",
+            "status": "403",
+            "sha256": ""
+          },
+          {
+            "url": "https://arxiv.org/html/2607.01904v3",
+            "status": "取得",
+            "sha256": "acc76f362cef7e4520b105089164273d9bb197806b68978f343139e1f797ff2e"
+          }
+        ]
+      }
+    },
+    {
+      "queries": [
+        "flaky tests CI mitigation engineering",
+        "flaky tests quarantine engineering case study",
+        "flaky tests retries masking failures CI root causes"
+      ],
+      "objective": "Find engineering accounts of managing flaky CI tests with concrete mechanisms, costs, and root causes. Prefer firsthand reports or tool docs.",
+      "criteria": [
+        "再試行の弱点",
+        "隔離する仕組み",
+        "不安定さの原因の具体例",
+        "修復担当や隔離解除の手順"
+      ],
+      "B1": {
+        "evidenceRanks": [
+          2,
+          2,
+          2,
+          3
+        ],
+        "results": [
+          {
+            "url": "https://www.harness.io/blog/flaky-tests-the-quiet-killer-of-productivity-in-your-ci-pipeline",
+            "status": "取得",
+            "sha256": "bf93b2e214d46c85d184d5e3b6ceffef682ad8f5ac2acbc3ef16e95d7911adf0"
+          },
+          {
+            "url": "https://pie.inc/blog/flaky-tests-cicd",
+            "status": "取得",
+            "sha256": "bb33e4278b19f351cfc7cc8baee7e3a0ed46bc82af5b3d721e4d44287aadfa1e"
+          },
+          {
+            "url": "https://saucelabs.com/resources/blog/how-to-reduce-flaky-tests-in-ci-cd",
+            "status": "取得",
+            "sha256": "6a4ec648e7de49f01ff44d8a3de6a2ffe37ebcc05386cffedb4ea7e30f55fc7b"
+          },
+          {
+            "url": "https://mill-build.org/blog/4-flaky-tests.html",
+            "status": "取得",
+            "sha256": "d169ae9e34672f709cc0956e30253547432c67f27088a973fbb804652df5c0cb"
+          },
+          {
+            "url": "https://edgedelta.com/company/knowledge-center/flaky-tests-ci-cd-pipelines",
+            "status": "取得",
+            "sha256": "239a3145e15afda7d8e418cbccabca36383d9d3690846690555cc9daf44ed4da"
+          }
+        ]
+      },
+      "P1": {
+        "evidenceRanks": [
+          5,
+          5,
+          4,
+          3
+        ],
+        "results": [
+          {
+            "url": "https://circleci.com/blog/reducing-flaky-test-failures",
+            "status": "取得",
+            "sha256": "840eba04dfc3b0fd97376458fd2bb0e20e0240899c63492412ebceea4de8948f"
+          },
+          {
+            "url": "https://docs.pytest.org/en/latest/explanation/flaky.html",
+            "status": "取得",
+            "sha256": "fc23cb77992dde257973274302cabdbc6b8fc36c1aa6ba612c35305353cee59a"
+          },
+          {
+            "url": "https://handbook.gitlab.com/handbook/engineering/testing/flaky-tests",
+            "status": "取得",
+            "sha256": "6a590a631bbe576ebdbe59dd6ae1cef3937bc9ff59e34cdaa4173e047aa442b9"
+          },
+          {
+            "url": "https://cwiki.apache.org/confluence/spaces/KAFKA/pages/318606545/Flaky+Test+Management",
+            "status": "取得",
+            "sha256": "18524f6bace37adf700ad018f5fc236a75ea08cf344def9ec00034b5a121d0bb"
+          },
+          {
+            "url": "https://infracraftlabs.com/insights/quarantine-flaky-tests",
+            "status": "取得",
+            "sha256": "c27b5fe1425a297ea4c7587777a978ce1e2fa211b9af9404d68a281489f6d9c1"
+          }
+        ]
+      },
+      "B3": {
+        "evidenceRanks": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "results": [
+          {
+            "url": "https://www.harness.io/blog/flaky-tests-the-quiet-killer-of-productivity-in-your-ci-pipeline",
+            "status": "取得",
+            "sha256": "bf93b2e214d46c85d184d5e3b6ceffef682ad8f5ac2acbc3ef16e95d7911adf0"
+          },
+          {
+            "url": "https://tinycto.tv/learn/flaky-test-quarantine-and-ci-pipeline-trust",
+            "status": "取得",
+            "sha256": "71c3e6e0a8e0b5e6ebf55818d4dd934aa2c8a99c4782629bcdb202991880fe07"
+          },
+          {
+            "url": "https://www.flowverify.co/blog/flaky-tests-six-root-causes",
+            "status": "ナビのみ",
+            "sha256": ""
+          },
+          {
+            "url": "https://pie.inc/blog/flaky-tests-cicd",
+            "status": "取得",
+            "sha256": "bb33e4278b19f351cfc7cc8baee7e3a0ed46bc82af5b3d721e4d44287aadfa1e"
+          },
+          {
+            "url": "https://scrolltest.com/flaky-tests-trust-problem-diagnose-quarantine-fix-unreliable-tests",
+            "status": "無効ページ",
+            "sha256": ""
+          }
+        ]
+      },
+      "P3": {
+        "evidenceRanks": [
+          5,
+          2,
+          4,
+          2
+        ],
+        "results": [
+          {
+            "url": "https://camel.apache.org/blog/2026/11/camel-core-ci-improvements",
+            "status": "取得",
+            "sha256": "e1526fe16cb4476ed40125a922fafc69854f1317c2d1517ce5214edde54a0ce1"
+          },
+          {
+            "url": "https://slack.engineering/handling-flaky-tests-at-scale-auto-detection-suppression",
+            "status": "取得",
+            "sha256": "48496207f7113efeb30bd7ce93fd911e160a272aa5f38001326e0e9ac3d58306"
+          },
+          {
+            "url": "https://devblogs.microsoft.com/engineering-at-microsoft/improving-developer-productivity-via-flaky-test-management",
+            "status": "404",
+            "sha256": ""
+          },
+          {
+            "url": "https://dropbox.tech/infrastructure/athena-our-automated-build-health-management-system",
+            "status": "取得",
+            "sha256": "69c413a1edf832336114c35705995e174e47dcea171de57e1aad3c05ba3107fd"
+          },
+          {
+            "url": "https://platformengineering.org/blog/cutting-ci-pipeline-time-by-64-what-actually-works-in-production",
+            "status": "取得",
+            "sha256": "3278cde07303e6d0013ff166afefd11d644c643cc3762aa5ef31ed0aa88fcf42"
+          }
+        ]
+      }
+    },
+    {
+      "queries": [
+        "monorepo remote build cache tradeoffs",
+        "remote build cache slower network overhead monorepo",
+        "remote cache poisoning CI build security mitigations"
+      ],
+      "objective": "Find engineering accounts and official documentation on remote build caching, including measured benefits, latency costs, invalidation, and protection from untrusted writes.",
+      "criteria": [
+        "速度改善の定量例",
+        "転送コストや遅延の不利益",
+        "キャッシュキーに含む入力の具体例",
+        "書込制限や署名検証"
+      ],
+      "B1": {
+        "evidenceRanks": [
+          3,
+          1,
+          2,
+          3
+        ],
+        "results": [
+          {
+            "url": "https://dev-ok.com/blog/remote-caching-can-still-slow-down-large-monorepo-ci",
+            "status": "取得",
+            "sha256": "2a25c87e2efcbc725d36f0b93837ec5f2db97312fbdbb3e45d78ed2b3e74ebf0"
+          },
+          {
+            "url": "https://blog.oneenv.io/articles/how-to-estimate-ci-time-savings-from-a-monorepo-build-cache",
+            "status": "取得",
+            "sha256": "02589a5585f98bf48be8ff17bbd39da96fa879ab8b16c8daf966df4e30dbf44e"
+          },
+          {
+            "url": "https://bex.co/blog/2026/09/26/namespace-remote-cache-monorepo-build-graph-vs-docker-layer-caching",
+            "status": "取得",
+            "sha256": "d2fa2c1950aa234b8fba53de732099a8e5a340e39b35369a8fcf2f3f6b043bd4"
+          },
+          {
+            "url": "https://cachely.dev/monorepo-build-performance",
+            "status": "取得",
+            "sha256": "c2d2d6776a63e78279b051dc3d0eb0d76b72dba12c0ab0a477a8ed19730abfc1"
+          },
+          {
+            "url": "https://oleg.is/blog/remote-build-cache-monorepos",
+            "status": "取得",
+            "sha256": "3460e88503f386a958bdba187dd578cbc041c343260d9fbe8c9db71acd55a39b"
+          }
+        ]
+      },
+      "P1": {
+        "evidenceRanks": [
+          4,
+          1,
+          5,
+          3
+        ],
+        "results": [
+          {
+            "url": "https://depot.dev/resources/guides/what-is-the-best-remote-cache-for-a-large-polyglot-monorepo",
+            "status": "取得",
+            "sha256": "e8b42a8245fde872ea68039a51ebd9f1ef3b3565d15e26be77fe30bebc04e717"
+          },
+          {
+            "url": "https://bazel.build/remote/caching",
+            "status": "取得",
+            "sha256": "c0daac24a7a578ab48f476c1bff48a5c72570ab813d009c0d0214ae15e8b110a"
+          },
+          {
+            "url": "https://oleg.is/blog/remote-build-cache-monorepos",
+            "status": "取得",
+            "sha256": "3460e88503f386a958bdba187dd578cbc041c343260d9fbe8c9db71acd55a39b"
+          },
+          {
+            "url": "https://cachely.dev/monorepo-build-performance",
+            "status": "取得",
+            "sha256": "c2d2d6776a63e78279b051dc3d0eb0d76b72dba12c0ab0a477a8ed19730abfc1"
+          },
+          {
+            "url": "https://depot.dev/resources/guides/what-is-the-best-way-to-cache-large-typescript-monorepo-builds",
+            "status": "取得",
+            "sha256": "c560f9dc08d72cf168e777c9062a2269a83720523f6ce8110fa19ffdd6cc7cbc"
+          }
+        ]
+      },
+      "B3": {
+        "evidenceRanks": [
+          1,
+          1,
+          3,
+          2
+        ],
+        "results": [
+          {
+            "url": "https://dev-ok.com/blog/remote-caching-can-still-slow-down-large-monorepo-ci",
+            "status": "取得",
+            "sha256": "2a25c87e2efcbc725d36f0b93837ec5f2db97312fbdbb3e45d78ed2b3e74ebf0"
+          },
+          {
+            "url": "https://www.kbytechnologies.com/devops-automation/mitigating-remote-cache-poisoning-in-ci-cd",
+            "status": "取得",
+            "sha256": "444dc5a4e79208e801cc2e2b70639fa0543cbf046971006c05afcdbedfe55d96"
+          },
+          {
+            "url": "https://blog.oneenv.io/articles/how-to-estimate-ci-time-savings-from-a-monorepo-build-cache",
+            "status": "取得",
+            "sha256": "02589a5585f98bf48be8ff17bbd39da96fa879ab8b16c8daf966df4e30dbf44e"
+          },
+          {
+            "url": "https://latchkey.dev/learn/reports/state-of-monorepo-ci-2026",
+            "status": "410",
+            "sha256": ""
+          },
+          {
+            "url": "https://hivesecurity.gitlab.io/blog/github-actions-cache-poisoning-supply-chain",
+            "status": "取得",
+            "sha256": "0d9ff340d9899a12136aa6072515c7b396e49771d6def2c9cb6ae09ad152077a"
+          }
+        ]
+      },
+      "P3": {
+        "evidenceRanks": [
+          3,
+          5,
+          1,
+          3
+        ],
+        "results": [
+          {
+            "url": "https://nx.dev/blog/can-you-trust-your-build-cache",
+            "status": "取得",
+            "sha256": "4f12360683a9fc4e5e3c6f962f3c6b22bf63cdf79f2a4e7971a83aa496192691"
+          },
+          {
+            "url": "https://bazel.build/remote/caching",
+            "status": "取得",
+            "sha256": "c0daac24a7a578ab48f476c1bff48a5c72570ab813d009c0d0214ae15e8b110a"
+          },
+          {
+            "url": "https://runs-on.com/blog/bazel-remote-cache-in-the-runner-agent",
+            "status": "取得",
+            "sha256": "cf5bc69774425dd420e8f15671d9ff1e5e20ad4215eda5bb143732b4426975b1"
+          },
+          {
+            "url": "https://bazel.build/docs/remote-caching",
+            "status": "取得",
+            "sha256": "c0daac24a7a578ab48f476c1bff48a5c72570ab813d009c0d0214ae15e8b110a"
+          },
+          {
+            "url": "https://www.ssg-production.com/production-ready-deployment-cicd-workflows/incremental-builds-and-build-caching-for-ssgs/sharing-build-cache-across-ci-runners",
+            "status": "取得",
+            "sha256": "ab597455e242271d4f42d2bc0b978f37c8a4fb81a16e7b6cea8bbce20f01071c"
+          }
+        ]
+      }
+    },
+    {
+      "queries": [
+        "日本語 RAG 検索精度 改善 検証",
+        "日本語 RAG ハイブリッド検索 リランキング 比較",
+        "RAG チャンクサイズ 検索精度 評価 日本語"
+      ],
+      "objective": "日本語のRAGで検索精度を比較した検証記事・原著を探す。ハイブリッド検索、リランキング、チャンク分割、評価指標の具体的な実験を優先。",
+      "criteria": [
+        "ハイブリッドと単独の比較結果",
+        "再ランキング有無の比較結果",
+        "分割条件による比較結果",
+        "評価データと検索指標の明示"
+      ],
+      "B1": {
+        "evidenceRanks": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "results": [
+          {
+            "url": "https://qiita.com/Kohei_2424/items/278075c51a40a1db2e76",
+            "status": "取得",
+            "sha256": "1a5e1759be7972bdb17fd608c687bccd0de38e8f4a71d3d5dd05e4c1b2ee81c5"
+          },
+          {
+            "url": "https://techblog.heroz.jp/entry/2026/05/26/141052",
+            "status": "取得",
+            "sha256": "f452b77498f637d9a6dad4bac11bce1f8f47f16909785b6169c4ef8c322aa37e"
+          },
+          {
+            "url": "https://qiita.com/aidocs/items/130a66b0d9fbec5ef311",
+            "status": "取得",
+            "sha256": "19b0b86deb5e008d7e4dd88ba271fa80a9e7df8c6ed98db0b23729b53d557ce9"
+          },
+          {
+            "url": "https://developer.nvidia.com/ja-jp/blog/rag-with-sota-reranking-model-in-japanese",
+            "status": "取得",
+            "sha256": "60f4472a30b04289268c5ef31516af3efdeca8fbd0dfdd3b65d02f18aa65f4d7"
+          },
+          {
+            "url": "https://zenn.dev/serio/articles/c3690d2a6b382d",
+            "status": "取得",
+            "sha256": "cf2893c58d470a863e7ee35cae52086233574c961287c8d301d5d1a39cb98573"
+          }
+        ]
+      },
+      "P1": {
+        "evidenceRanks": [
+          5,
+          3,
+          null,
+          5
+        ],
+        "results": [
+          {
+            "url": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/C5-3.pdf",
+            "status": "取得",
+            "sha256": "d8d081a138ee147d52065a01980be1b5ef2532b6530e021374b9ccbbc686fe27"
+          },
+          {
+            "url": "https://developer.nvidia.com/ja-jp/blog/rag-with-sota-reranking-model-in-japanese",
+            "status": "取得",
+            "sha256": "60f4472a30b04289268c5ef31516af3efdeca8fbd0dfdd3b65d02f18aa65f4d7"
+          },
+          {
+            "url": "https://dev.classmethod.jp/articles/embeddinggemma-2-decisions-api-rag",
+            "status": "取得",
+            "sha256": "a9efa91f02034863ee1b1c73a4f117d5b7189e36e07e19c43b8f7680084c1b6f"
+          },
+          {
+            "url": "https://techblog.heroz.jp/entry/2026/05/26/141052",
+            "status": "取得",
+            "sha256": "f452b77498f637d9a6dad4bac11bce1f8f47f16909785b6169c4ef8c322aa37e"
+          },
+          {
+            "url": "https://note.com/tbs_noguchi/n/n39112634f5f7",
+            "status": "取得",
+            "sha256": "e0a462a75793b5103cd1a2bdd8b03c328a3e9e394f7a03e5993d6ac030e223b7"
+          }
+        ]
+      },
+      "B3": {
+        "evidenceRanks": [
+          1,
+          4,
+          1,
+          1
+        ],
+        "results": [
+          {
+            "url": "https://qiita.com/Kohei_2424/items/278075c51a40a1db2e76",
+            "status": "取得",
+            "sha256": "1a5e1759be7972bdb17fd608c687bccd0de38e8f4a71d3d5dd05e4c1b2ee81c5"
+          },
+          {
+            "url": "https://qiita.com/YushiYamamoto/items/bc0e5d133d0a56816732",
+            "status": "取得",
+            "sha256": "4fd18802deabdaa1ad4ef5d540c33afe299433539282a314865a14781a90991d"
+          },
+          {
+            "url": "https://media.tcdigital.jp/ai-knowledge-flow/articles/semantic-chunking-japanese-rag",
+            "status": "取得",
+            "sha256": "d5d1794092c7ed20ec59a858d852a84c5f7135e5e407b09e9ad29e5df3628ef5"
+          },
+          {
+            "url": "https://techblog.heroz.jp/entry/2026/05/26/141052",
+            "status": "取得",
+            "sha256": "f452b77498f637d9a6dad4bac11bce1f8f47f16909785b6169c4ef8c322aa37e"
+          },
+          {
+            "url": "https://qiita.com/YushiYamamoto/items/527d065a894904719879",
+            "status": "取得",
+            "sha256": "08114004cf0f7c21653dbf42d19355cea809aafc7a20bd3019ac30ad5624128d"
+          }
+        ]
+      },
+      "P3": {
+        "evidenceRanks": [
+          5,
+          1,
+          5,
+          5
+        ],
+        "results": [
+          {
+            "url": "https://dev.classmethod.jp/articles/embeddinggemma-2-decisions-api-rag",
+            "status": "取得",
+            "sha256": "a9efa91f02034863ee1b1c73a4f117d5b7189e36e07e19c43b8f7680084c1b6f"
+          },
+          {
+            "url": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/C5-3.pdf",
+            "status": "取得",
+            "sha256": "d8d081a138ee147d52065a01980be1b5ef2532b6530e021374b9ccbbc686fe27"
+          },
+          {
+            "url": "https://developer.nvidia.com/ja-jp/blog/rag-with-sota-reranking-model-in-japanese",
+            "status": "取得",
+            "sha256": "60f4472a30b04289268c5ef31516af3efdeca8fbd0dfdd3b65d02f18aa65f4d7"
+          },
+          {
+            "url": "https://qiita.com/ebasuke0226/items/fac7cc5da42848ebef3c",
+            "status": "取得",
+            "sha256": "a2e7a0c92101d54b323807ef624d49013ca3f2b7ab1c47da3733e3b40bdb403c"
+          },
+          {
+            "url": "https://qiita.com/Kohei_2424/items/278075c51a40a1db2e76",
+            "status": "取得",
+            "sha256": "1a5e1759be7972bdb17fd608c687bccd0de38e8f4a71d3d5dd05e4c1b2ee81c5"
+          }
+        ]
+      }
+    }
+  ]
+}
