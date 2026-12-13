@@ -94,3 +94,11 @@ Anthropic が公開した2つの資料を照合した。1つは、作業ごと�
 - 新しいモデルが出たとき。またはモデルの価格や既定の effort が変わったとき。
 - Claude Code の組み込みの Explore が使うモデルが変わったとき。
 - 手元の agent の `model:` か `PROSE.md` を変えたとき。「手元の設定との照合」が古くなる。
+
+## 補足：Claude API が自動レビューを拒否したとき（2026-12-03）
+
+Claude の安全性分類器がリクエストを拒否しても、Messages API は HTTP 200 を返す。自動レビューでは最終応答の `stop_reason` を確認し、`refusal` なら「レビュー未完了」と記録する。本文が空でも「指摘なし」にはできない。ストリーミングの途中で拒否された場合は、それまでに届いた文章も破棄する。[Anthropic「拒否とフォールバック」](https://platform.claude.com/docs/ja/build-with-claude/refusals-and-fallback#拒否の形式)
+
+対応するモデルと環境では、サーバー側のフォールバック（ベータ版）で `fallbacks: "default"` を指定できる。API は拒否のカテゴリに応じて推奨モデルで再試行する。推奨モデルがないカテゴリでは拒否がそのまま返るため、この設定を使う場合も最終応答でレビューの成否を判定する。[Anthropic「拒否とフォールバック」](https://platform.claude.com/docs/ja/build-with-claude/refusals-and-fallback)
+
+思考過程を逐語的に出力させようとすると、`reasoning_extraction` で拒否されることがある。このカテゴリには推奨モデルがなく、Anthropic は判断を裏付ける証拠や短い説明を求めるよう案内している。scoping で使うなら「今回の変更範囲を選んだ根拠は何か。何が分かればその範囲を見直すか」と聞けば、後から判断を確かめられる。[Anthropic「推論を思考ブロック内に保つ」](https://platform.claude.com/docs/ja/build-with-claude/refusals-and-fallback#推論を思考ブロック内に保つ)
