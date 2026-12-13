@@ -7,6 +7,8 @@
 | エージェントの使い方 | [スキルの効果を測る](#スキルの効果を測る) / [モデルと依頼文を選ぶ](#モデルと依頼文を選ぶ) / [長時間の作業と自動化](#長時間の作業と自動化) |
 | 環境と情報共有 | [実行環境と権限](#実行環境と権限) / [道具と作業画面](#道具と作業画面) / [知識を共有する](#知識を共有する) |
 
+[質問から根拠を探す](QUESTIONS.md)には、回答に必要な記事と、その記事だけでは判断できないことを並べています。
+
 各節の冒頭は、関連記事を読み比べるための要約です。手元で試した結果は「検証」、これから試したい案は「考察」、外部の事例や主張を調べた記事は「出典」に分けました。
 
 ## 要求を決める
@@ -24,6 +26,7 @@
 - 出典　[Reverse Spec Flow で既存コードから仕様を起こす](sources/reverse-spec-flow-aws.md)
 - 出典　[Replica で試作品への反応を指示に変える](sources/replica-review-learnings.md)
 - 出典　[Matt Pocock の聞き取りから振り返りまで](sources/pocock-skills-session-retro.md)
+- 出典　[Pragmatic Partner が過去の制約を問い直し、人に判断を戻す条件](sources/pragmatic-partner-neon.md)
 - 出典　[pstack の reframe と sharpen で問いを見直す](sources/pstack-reframe-and-sharpen.md)
 
 ## 設計を見直す
@@ -35,6 +38,8 @@
 - 検証　[状態遷移を変えて要件同士の結びつきを調べる](knowledge/check-design-coupling-with-mutations.md)
 - 検証　[一週間のバグ修正から設計を問い直す](knowledge/weekly-bugfix-retrospective.md)
 - 検証　[コメントを消しても残った規則と実験の限界](knowledge/code-comments-for-agents.md)
+- 考察　[同じ失敗が起きたとき、どこを変えるか](notes/where-to-prevent-recurring-failures.md)
+- 考察　[人が確認する範囲を設計で狭められるか](notes/reduce-review-scope-by-design.md)
 - 考察　[コメントから設計の不足を探す](notes/comments-as-design-gap-signal.md)
 - 考察　[検証しやすい実装と人が読みやすい実装](notes/design-for-verification-over-human-reading.md)
 - 出典　[pstack で応急処置の連鎖を防ぐ](sources/pstack-fix-root-causes.md)
@@ -55,9 +60,11 @@ Cantle では検査を一つ壊しても別の検査が依頼を拒否した。
 - 検証　[実装を壊して既存テストの検出力を測る](knowledge/measure-tests-before-adding-practices.md)
 - 検証　[Cantle で拒否の理由を見分ける](knowledge/rejection-test-must-identify-the-guard.md)
 - 検証　[小さな関数でテストの書かせ方を比べる](knowledge/staged-test-writing-toy-trial.md)
+- 考察　[繰り返す指摘を検査に移し、失敗の原因を切り分ける](notes/checks-from-human-judgment.md)
 - 考察　[Cantle の中断処理をどのテストで守るか](notes/test-combination-for-cantle-cancel.md)
 - 考察　[壊れ方から検証手法を選ぶ（Rust・TypeScript）](notes/choosing-verifiers-by-failure-mode.md)
 - 考察　[TypeScript のプロジェクト別に検証手法を組み合わせる](notes/combine-ts-verifiers-by-project-type.md)
+- 出典　[コード品質とプロダクト品質を期待値の出どころで分ける](sources/kitasuke-code-and-product-quality.md)
 - 出典　[TanStack Oracles で独立モデルと実装を比べる](sources/tanstack-oracles.md)
 - 出典　[OpenClaw の test-audit](sources/test-audit-openclaw.md)
 - 出典　[hadome でテストが呼ぶ関数の減少を検知する](sources/hadome.md)
@@ -73,6 +80,8 @@ Veil ではクライアント数を固定せず、各クライアントへの表
 
 - 検証　[XState で悪い状態への最短経路を探す](knowledge/state-machine-check-in-app-language.md)
 - 検証　[同じ通知モデルを Lean の Veil で証明する](knowledge/state-machine-proof-in-lean-veil.md)
+- 検証　[scout の受信上限を Kani で検証し、Anneal で取り込む](knowledge/scout-chunk-fits-anneal.md)
+- 検証　[Anneal の証明失敗例で Rust の返り値と仕様を比べる](knowledge/anneal-clamp-counterexample.md)
 - 検証　[製品の関数を Lean で証明する](knowledge/lean-proofs-in-products.md)
 - 検証　[TypeScript から Lean の CLI をまとめて呼ぶ](knowledge/lean-function-from-typescript.md)
 - 考察　[証明の対象と保証の範囲を書く](notes/declare-proof-target-and-scope.md)
@@ -81,6 +90,7 @@ Veil ではクライアント数を固定せず、各クライアントへの表
 - 考察　[AI の生成物を小さな検査器で判定する案](notes/ai-generates-trusted-checker-decides.md)
 - 出典　[意図どおりでも意図が誤っていたらどうするか](sources/formal-verification-intent-poteto.md)
 - 出典　[mizchi の Z3・TLA+ 実践手順](sources/formal-methods-playbook-mizchi.md)
+- 出典　[Google の Anneal が Rust の検証範囲と仮定を残す方法](sources/google-anneal.md)
 - 出典　[pstack の形式検証と状態図](sources/pstack-formal-verification.md)
 - 出典　[PDD Kit で意図と仕様をレビューする](sources/pdd-kit.md)
 - 出典　[AWS Project C2 と並行処理のバグ](sources/aws-project-c2-lean-verification.md)
@@ -114,6 +124,8 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 考察　[人のレビューを残す4つの軸](notes/where-to-keep-human-review.md)
 - 考察　[承認を検査に移す前に測ること](notes/delegating-merge-approval-to-checks.md)
 - 考察　[AI に任せた仕事を自分で判断する](notes/critical-thinking-with-agents.md)
+- 出典　[人の判断を機械の検査に移す前に決めること](sources/kitasuke-human-judgment.md)
+- 出典　[Anthropic がマージ後の不具合から人のレビューを残す範囲を決めた方法](sources/anthropic-pr-approval-outcomes.md)
 - 出典　[Claude Code チームの検証とレビューの自動化](sources/claude-code-team-verification.md)
 - 出典　[Code Polishy の完了条件](sources/code-polishy-verification.md)
 - 出典　[コードベースを総点検するプロンプト集](sources/codebase-sweep-prompts.md)
@@ -132,6 +144,8 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 指示を守ったかと、成果が良くなったかを別々に測る。
 たとえば設計文書なら、指定の見出しがそろっているかは前者、会話を知らない別のエージェントが文書だけで設計を説明できるかは後者にあたる。
 
+- 考察　[AGENTS.md とスキルの量を変えて成果を比べる](notes/agent-instruction-comparison.md)
+- 出典　[Lauren Tan が指示を残す前に比べる 3 条件と、判断を任せる 7 つの手段](sources/poteto-agent-instructions-eval.md)
 - 出典　[スキルの評価と scoping の例](sources/skill-evals-makarevych.md)
 - 出典　[LLM の評価で何を確かめるか](sources/llm-evals-makarevych.md)
 - 出典　[評価を先に書いて開発する](sources/eval-driven-development-makarevych.md)
@@ -218,10 +232,13 @@ apple/container の実験はホストのどこまで見えるか、Docker Sandbo
 暗黙の判断を集める入口には下書きへの訂正や共有部品への要望がある。
 何度も同じ訂正が出たら、規則に移すか、いつ見直すかを lint の事例から考えられる。
 
+- 検証　[質問に必要な根拠が索引とリンクから見つかるか](knowledge/question-evidence-lookup.md)
+- 考察　[質問から判断の来歴を辿り、作業結果まで確かめる](notes/knowledge-retrieval.md)
 - 考察　[下書きへの反応から暗黙知を集める](notes/collect-implicit-knowledge-by-reaction.md)
 - 考察　[共有ライブラリへの要望を集める](notes/feedback-intake-for-shared-libraries.md)
 - 考察　[MAPE-K で lint 規則の採用と見直しを考える](notes/mape-k-lint-rules.md)
 - 考察　[提案を行動につなげるピッチの構成](notes/pitch-structure-for-proposals.md)
+- 出典　[Google Cloud Knowledge Catalog が質問に答えるために集める情報](sources/google-knowledge-catalog.md)
 - 出典　[マネーフォワードのデザインシステムへの意見収集](sources/design-system-feedback-loop-moneyforward.md)
 - 出典　[Notion に個人の前提を集めてツール間で共有する](sources/notion-aboutme-ssot.md)
 - 出典　[AI を使っても書き手の声を残す](sources/ai-writing-articulation-sunilpai.md)
