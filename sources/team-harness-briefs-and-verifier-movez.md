@@ -54,10 +54,10 @@
 
 ## 関連する既存の頁
 
-- 指揮役と実行役を分ける話は、[PR #47](https://github.com/thkt/ai-agent-knowledge/pull/47) の `notes/readable-orchestrator-model.md` にある。main にはまだ無い。
-- マージ前にエージェントが改めてレビューする話は、[PR #48](https://github.com/thkt/ai-agent-knowledge/pull/48) の `notes/delegating-merge-approval-to-checks.md` にある。検証役を別の文脈に置く話と同じ向きである。main にはまだ無い。
+- 指揮役と実行役を分ける話は、[PR #47](https://github.com/thkt/nareji/pull/47) の `notes/readable-orchestrator-model.md` にある。main にはまだ無い。
+- マージ前にエージェントが改めてレビューする話は、[PR #48](https://github.com/thkt/nareji/pull/48) の `notes/delegating-merge-approval-to-checks.md` にある。検証役を別の文脈に置く話と同じ向きである。main にはまだ無い。
 - サブエージェントを1つのループにまとめる話は、[fold-subagents-into-main-loop.md](fold-subagents-into-main-loop.md) にある。この記事とは向きが違う。どちらが良いかは、測って決める、という点は同じである。
-- 合格した実行だけを対象にしたコストの話は、[PR #49](https://github.com/thkt/ai-agent-knowledge/pull/49) が [skill-evals-makarevych.md](skill-evals-makarevych.md) に追記している。1回あたりのコストと同じ向きである。
+- 合格した実行だけを対象にしたコストの話は、[PR #49](https://github.com/thkt/nareji/pull/49) が [skill-evals-makarevych.md](skill-evals-makarevych.md) に追記している。1回あたりのコストと同じ向きである。
 - Gemini API の CLI の使い方は、[gemini-api-cli-delegation.md](../notes/gemini-api-cli-delegation.md) にある。この頁では繰り返さない。
 
 ## 照合の結果

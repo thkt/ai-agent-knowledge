@@ -30,7 +30,7 @@
 | API の誤用 | 型と、コンパイル時に強制されるコードの構造 | 実行前に防ぐ |
 | 最大の落とし穴 | モデルとコードのずれ | コードが変わったのに検査が通り続ける方が、落ちる検査より危ない |
 
-この対応の骨格は妥当だと見る。形式手法を、宣言した範囲のすべての場合を確かめる検証器として見る位置づけは、[PR #46](https://github.com/thkt/ai-agent-knowledge/pull/46) の `notes/formal-methods-dst-fuzzing-as-verifiers.md`（2026-12-03 時点では未マージ）と重なる。全入力のある一瞬の性質と、全順序にわたる性質の使い分けは、[formal-methods-playbook-mizchi.md](../sources/formal-methods-playbook-mizchi.md) が Z3 と TLA+ で照合している。入力の大きさを決めずに性質を示す話は、[state-machine-proof-in-lean-veil.md](../knowledge/state-machine-proof-in-lean-veil.md) と [lean-proofs-in-products.md](../knowledge/lean-proofs-in-products.md) にある。
+この対応の骨格は妥当だと見る。形式手法を、宣言した範囲のすべての場合を確かめる検証器として見る位置づけは、[PR #46](https://github.com/thkt/nareji/pull/46) の `notes/formal-methods-dst-fuzzing-as-verifiers.md`（2026-12-03 時点では未マージ）と重なる。全入力のある一瞬の性質と、全順序にわたる性質の使い分けは、[formal-methods-playbook-mizchi.md](../sources/formal-methods-playbook-mizchi.md) が Z3 と TLA+ で照合している。入力の大きさを決めずに性質を示す話は、[state-machine-proof-in-lean-veil.md](../knowledge/state-machine-proof-in-lean-veil.md) と [lean-proofs-in-products.md](../knowledge/lean-proofs-in-products.md) にある。
 
 ## 投稿への留保
 
@@ -150,7 +150,7 @@ Rust における Kani のように、TypeScript の実装を直接検査する�
 
 | 頁 | この頁との違い |
 | --- | --- |
-| [PR #46](https://github.com/thkt/ai-agent-knowledge/pull/46) の `notes/formal-methods-dst-fuzzing-as-verifiers.md`（未マージ） | 形式手法・DST・ファジングを、agent が回す検証器の候補として名前で押さえる。壊れ方ごとの対応や、Rust および TypeScript 向けの選択肢は書いていない。まだ main に無いため、相対リンクにはしていない |
+| [PR #46](https://github.com/thkt/nareji/pull/46) の `notes/formal-methods-dst-fuzzing-as-verifiers.md`（未マージ） | 形式手法・DST・ファジングを、agent が回す検証器の候補として名前で押さえる。壊れ方ごとの対応や、Rust および TypeScript 向けの選択肢は書いていない。まだ main に無いため、相対リンクにはしていない |
 | [formal-methods-playbook-mizchi.md](../sources/formal-methods-playbook-mizchi.md) | Z3 と TLA+ の使い分けを照合している。Kani や stateright は対象外である |
 | [state-machine-check-in-app-language.md](../knowledge/state-machine-check-in-app-language.md) | TLA+ と TLC を入れず、アプリの言語（XState の `xstate/graph`）で全列挙できることを、手元で確かめた判断である。TypeScript 向けの分担では、UI やワークフローの経路列挙としてこの頁を引く |
 | [state-machine-proof-in-lean-veil.md](../knowledge/state-machine-proof-in-lean-veil.md)、[lean-proofs-in-products.md](../knowledge/lean-proofs-in-products.md)、[lean-function-from-typescript.md](../knowledge/lean-function-from-typescript.md) | Lean で規模を決めずに示す、証明が通っても定理が欲しい性質かは人が決める、証明した関数を TypeScript から呼ぶ、という検証済みの記録である |
@@ -174,7 +174,7 @@ Rust における Kani のように、TypeScript の実装を直接検査する�
 ## 見直す条件
 
 - 挙げた道具のいずれかを、手元の題材で 1 回回したとき。結果は `knowledge/` に書く。
-- [PR #46](https://github.com/thkt/ai-agent-knowledge/pull/46) の形式手法のノートがマージまたは改訂されたとき。
+- [PR #46](https://github.com/thkt/nareji/pull/46) の形式手法のノートがマージまたは改訂されたとき。
 - Quint の既定のバックエンドや、Kani の既定の検査項目が変わったとき。
 - TypeScript の実装を直接検査する、定番の有界モデル検査器が出たとき。
 - Quint Connect が TypeScript 向けに公式サポートされたとき、または `xstate/graph` の案内が変わったとき。

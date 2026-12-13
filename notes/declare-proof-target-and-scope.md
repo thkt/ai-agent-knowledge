@@ -66,7 +66,7 @@ Lean はプログラミング言語でもあるので、証明した関数を Le
 
 読む側は、この 2 つを問うと、保証の穴が見える。検証の言語が元のコードの言語と違うと、モデルが実行時の動きと合っているかが分からない、という整理は、[formal-verification-intent-poteto.md](../sources/formal-verification-intent-poteto.md) にもある。モデルと実装を別々に書いたときの継ぎ目は、[test-combination-for-cantle-cancel.md](test-combination-for-cantle-cancel.md) が Quint と TypeScript の取消の題材で記録している。
 
-壊れ方ごとに道具を選ぶ話は、[PR #51](https://github.com/thkt/ai-agent-knowledge/pull/51) の `notes/choosing-verifiers-by-failure-mode.md`（2026-12-05 時点では未マージ）と隣接する。あちらは道具の選び方、こちらは保証の書き方である。
+壊れ方ごとに道具を選ぶ話は、[PR #51](https://github.com/thkt/nareji/pull/51) の `notes/choosing-verifiers-by-failure-mode.md`（2026-12-05 時点では未マージ）と隣接する。あちらは道具の選び方、こちらは保証の書き方である。
 
 ## 主張と根拠
 
@@ -102,5 +102,5 @@ Lean はプログラミング言語でもあるので、証明した関数を Le
 
 - 一文の出典が分かったとき。分かったら出典を追記し、必要なら読みを改める。
 - Verus、Kani、Lean のいずれかを、手元の題材で 1 回回したとき。結果は `knowledge/` に書く。
-- [PR #51](https://github.com/thkt/ai-agent-knowledge/pull/51) の、壊れ方ごとに道具を選ぶノートがマージまたは改訂されたとき。
+- [PR #51](https://github.com/thkt/nareji/pull/51) の、壊れ方ごとに道具を選ぶノートがマージまたは改訂されたとき。
 - 公式の位置づけ（Verus の対象、Kani の有界性、Lean の TCB の説明）が変わったとき。

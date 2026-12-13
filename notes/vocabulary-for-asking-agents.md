@@ -139,7 +139,7 @@
   - 「さらに表示」を開いてから出る詳細
   - 家電の初期画面は電源と音量だけで、上級者向けの項目は別メニューにあること
 - **指示の例：** 「最初から全部を渡さないでください。progressive disclosure で、必要な段になってから詳細を読んでください。skill なら frontmatter のあとに SKILL.md、そのあとに reference ファイル、の順です。」
-- **関連する頁：** [PR #49](https://github.com/thkt/ai-agent-knowledge/pull/49) の `sources/skill-evals-makarevych.md`（2026-12-03 時点では未マージ）は、Verheyden の記事が skill を progressive disclosure で説明する、と書く。skill が読まれなければ他の指標は解釈できない、とも書く。main にある同名の頁は、この追記の前の版である。
+- **関連する頁：** [PR #49](https://github.com/thkt/nareji/pull/49) の `sources/skill-evals-makarevych.md`（2026-12-03 時点では未マージ）は、Verheyden の記事が skill を progressive disclosure で説明する、と書く。skill が読まれなければ他の指標は解釈できない、とも書く。main にある同名の頁は、この追記の前の版である。
 
 ### information scent
 
@@ -163,7 +163,7 @@
   - 呼んでも来ないエレベーター
   - 並びは崩れないが、窓口が開かない待ち行列
 - **指示の例：** 「安全性質（悪いことが起きない）だけでなく、liveness（いつか必ず良いことが起きる）も書いてください。例：要求はいつか必ず完了するか。検査するなら、何も変わらない遷移が無限に続く場合を除くための fairness の仮定も書いてください。」
-- **関連する頁：** [formal-methods-playbook-mizchi.md](../sources/formal-methods-playbook-mizchi.md) は、「いつか必ず」の検査には fairness の記述が要る、と照合している。[PR #51](https://github.com/thkt/ai-agent-knowledge/pull/51) の `notes/choosing-verifiers-by-failure-mode.md`（2026-12-03 時点では未マージ）は、TLC の既定の幅優先は安全性質の反例を最短で出すが、活性性質の反例が常に最短とは限らない、と書く。[PR #46](https://github.com/thkt/ai-agent-knowledge/pull/46) の `notes/formal-methods-dst-fuzzing-as-verifiers.md`（同日時点では未マージ）は、形式手法を、宣言した範囲のすべての場合を確かめる検証器として見る考察である。
+- **関連する頁：** [formal-methods-playbook-mizchi.md](../sources/formal-methods-playbook-mizchi.md) は、「いつか必ず」の検査には fairness の記述が要る、と照合している。[PR #51](https://github.com/thkt/nareji/pull/51) の `notes/choosing-verifiers-by-failure-mode.md`（2026-12-03 時点では未マージ）は、TLC の既定の幅優先は安全性質の反例を最短で出すが、活性性質の反例が常に最短とは限らない、と書く。[PR #46](https://github.com/thkt/nareji/pull/46) の `notes/formal-methods-dst-fuzzing-as-verifiers.md`（同日時点では未マージ）は、形式手法を、宣言した範囲のすべての場合を確かめる検証器として見る考察である。
 
 ### deadlock freedom
 
@@ -175,7 +175,7 @@
   - 二つのプログラムが、相手の持っている資源を互いに待ったまま止まること
   - 議事で、互いの承認を先に待って、どちらも決められないこと
 - **指示の例：** 「互いに相手を待ったまま全体が止まる状態が無いこと（deadlock freedom）を、性質かテストで確かめてください。反例が出たら、その手順を最短の形で残してください。」
-- **関連する頁：** [state-machine-proof-in-lean-veil.md](../knowledge/state-machine-proof-in-lean-veil.md) は、状態機械の検証で `deadlock` を欠陥の種類の 1 つとして扱っている。liveness と同じく、[PR #46](https://github.com/thkt/ai-agent-knowledge/pull/46) と [PR #51](https://github.com/thkt/ai-agent-knowledge/pull/51) の形式検証の考察も関連する。
+- **関連する頁：** [state-machine-proof-in-lean-veil.md](../knowledge/state-machine-proof-in-lean-veil.md) は、状態機械の検証で `deadlock` を欠陥の種類の 1 つとして扱っている。liveness と同じく、[PR #46](https://github.com/thkt/nareji/pull/46) と [PR #51](https://github.com/thkt/nareji/pull/51) の形式検証の考察も関連する。
 
 ### linearizability
 
@@ -199,7 +199,7 @@
   - 記録を切ったままの「エラーなし」
   - 対象者がゼロの「全員が条件を満たした」集計
 - **指示の例：** 「前提が一度も満たされずに真になる性質（vacuously true）になっていないか見てください。skill が読まれないままだと、『読まれたあとの振る舞い』の検査は何も確かめずに通ります。前提が実際に到達する例を、検査に含めてください。」
-- **関連する頁：** [PR #51](https://github.com/thkt/ai-agent-knowledge/pull/51) の `notes/choosing-verifiers-by-failure-mode.md`（2026-12-03 時点では未マージ）は、コードが変わったのに検査が通り続ける方が、落ちる検査より危ない、と書く。ずれそのものと、前提未達で真になることとは同じではないが、どちらも「通っている検査が何も見ていない」怖さである。[formal-methods-playbook-mizchi.md](../sources/formal-methods-playbook-mizchi.md) は、空の AND は真、空の OR は偽になる、と照合している。[formal-verification-intent-poteto.md](../sources/formal-verification-intent-poteto.md) は、誤った前提からは偽の命題も証明できてしまう、と整理する。[PR #49](https://github.com/thkt/ai-agent-knowledge/pull/49) の skill 評価の追記は、skill が読まれなければ他の指標は解釈できない、と書く。
+- **関連する頁：** [PR #51](https://github.com/thkt/nareji/pull/51) の `notes/choosing-verifiers-by-failure-mode.md`（2026-12-03 時点では未マージ）は、コードが変わったのに検査が通り続ける方が、落ちる検査より危ない、と書く。ずれそのものと、前提未達で真になることとは同じではないが、どちらも「通っている検査が何も見ていない」怖さである。[formal-methods-playbook-mizchi.md](../sources/formal-methods-playbook-mizchi.md) は、空の AND は真、空の OR は偽になる、と照合している。[formal-verification-intent-poteto.md](../sources/formal-verification-intent-poteto.md) は、誤った前提からは偽の命題も証明できてしまう、と整理する。[PR #49](https://github.com/thkt/nareji/pull/49) の skill 評価の追記は、skill が読まれなければ他の指標は解釈できない、と書く。
 
 ## ゲーム開発・デザインの言葉（@poteto の rageprompt の一覧）
 
@@ -675,7 +675,7 @@
   - 同じ型の容器に入れた中身が、同じ規則で対応しているかを見ること
   - 部品の組み立て図に沿って、二つの製品が同じ型として対応するかを確認すること
 - **指示の例：** 「モデルと TypeScript 実装が同じ型の同じ振る舞いをするかは、logical relations で関係を書いて示してください。関係は型の構造に沿って定義し、関数なら関連する入力に対して出力も関連することを確かめてください。」
-- **関連する頁：** [PR #54](https://github.com/thkt/ai-agent-knowledge/pull/54) の `notes/declare-proof-target-and-scope.md`（2026-12-05 時点では未マージ）は、モデルと本番コードの対応を誰が保証するかを問う。[PR #55](https://github.com/thkt/ai-agent-knowledge/pull/55) の `notes/combine-ts-verifiers-by-project-type.md`（同日時点では未マージ）は、ハーネス系で Quint や Lean と TypeScript 実装のつなぎを扱う。[lean-function-from-typescript.md](../knowledge/lean-function-from-typescript.md) は、証明が保証するのは渡した状態に対する判定までだ、と書く。モデルと実装の対応にこの技法を使う、というのは照合者の当てはめで、手元では試していない。
+- **関連する頁：** [PR #54](https://github.com/thkt/nareji/pull/54) の `notes/declare-proof-target-and-scope.md`（2026-12-05 時点では未マージ）は、モデルと本番コードの対応を誰が保証するかを問う。[PR #55](https://github.com/thkt/nareji/pull/55) の `notes/combine-ts-verifiers-by-project-type.md`（同日時点では未マージ）は、ハーネス系で Quint や Lean と TypeScript 実装のつなぎを扱う。[lean-function-from-typescript.md](../knowledge/lean-function-from-typescript.md) は、証明が保証するのは渡した状態に対する判定までだ、と書く。モデルと実装の対応にこの技法を使う、というのは照合者の当てはめで、手元では試していない。
 - **参照：** [Wikipedia の Logical relations の項](https://en.wikipedia.org/wiki/Logical_relations)
 
 #### proof-carrying code
@@ -701,7 +701,7 @@
   - 試験の点だけ見て不合格と判断し、内訳を見たら集計違いだったので、集計を直して再判定すること
   - 縮小した見取り図で衝突に見えた配線を、その箇所だけ実寸で描き直すこと
 - **指示の例：** 「モデル検査の反例が出たら、実装やより詳しいモデルでも再現するか先に確かめてください。再現しない反例（spurious counterexample）なら、counterexample-guided abstraction refinement（CEGAR）のように、その反例が消えるまで抽象を細かくしてやり直してください。」
-- **関連する頁：** [PR #51](https://github.com/thkt/ai-agent-knowledge/pull/51) の `notes/choosing-verifiers-by-failure-mode.md`（2026-12-03 時点では未マージ）は、壊れ方に合わせて検証の道具を選ぶ考察である。[formal-methods-playbook-mizchi.md](../sources/formal-methods-playbook-mizchi.md)
+- **関連する頁：** [PR #51](https://github.com/thkt/nareji/pull/51) の `notes/choosing-verifiers-by-failure-mode.md`（2026-12-03 時点では未マージ）は、壊れ方に合わせて検証の道具を選ぶ考察である。[formal-methods-playbook-mizchi.md](../sources/formal-methods-playbook-mizchi.md)
 - **参照：** [Clarke らの CAV 2000 の論文](https://doi.org/10.1007/10722167_15)（[著者による PDF](https://www.cs.cmu.edu/~emc/papers/Conference%20Papers/Counterexample-guided%20Abstraction%20Refinement.pdf)）、[Wikipedia の CEGAR の項](https://en.wikipedia.org/wiki/Counterexample-guided_abstraction_refinement)
 
 ### オートマトン
@@ -768,7 +768,7 @@
   - 話の要点は同じで、片方だけ相槌が入ること
   - 切符の改札で、片方だけ「待ち」の表示が一瞬出ても、通れる・通れないの結果は同じこと
 - **指示の例：** 「Quint や Lean のモデルと TypeScript 実装の対応は、1ステップずつ長さが同じである必要はありません。見かけの状態が変わらない遷移（stutter）を有限回挟んでもよい stuttering simulation で書いてください。足踏みが無限に続かないことも示してください。」
-- **関連する頁：** [PR #54](https://github.com/thkt/ai-agent-knowledge/pull/54) の `notes/declare-proof-target-and-scope.md` と、[PR #55](https://github.com/thkt/ai-agent-knowledge/pull/55) の `notes/combine-ts-verifiers-by-project-type.md`（どちらも 2026-12-05 時点では未マージ）は、モデルと TypeScript 実装の対応を扱う。rein の公開 README は、Lean と Quint のモデルと TypeScript 実装の対応は手作業で確認する、と書く。
+- **関連する頁：** [PR #54](https://github.com/thkt/nareji/pull/54) の `notes/declare-proof-target-and-scope.md` と、[PR #55](https://github.com/thkt/nareji/pull/55) の `notes/combine-ts-verifiers-by-project-type.md`（どちらも 2026-12-05 時点では未マージ）は、モデルと TypeScript 実装の対応を扱う。rein の公開 README は、Lean と Quint のモデルと TypeScript 実装の対応は手作業で確認する、と書く。
 - **参照：** 経路の足踏み同値は [Wikipedia の Stuttering equivalence の項](https://en.wikipedia.org/wiki/Stuttering_equivalence)。一方向の stuttering simulation の定義は、[Namjoshi と Zuck の SAS 2013 の論文](https://kedar-namjoshi.github.io/papers/Namjoshi-Zuck-SAS-2013.pdf)（足踏みが有限で終わるための順位関数を含む）を見た。
 
 ### コンパイラ
@@ -809,7 +809,7 @@
   - 計算機の設計を証明する代わりに、今回の計算だけ検算すること
   - 工場の全工程を認証する代わりに、そのロットの製品を検査すること
 - **指示の例：** 「生成器や変換器の全体を証明する必要はありません。毎回の入力と出力の組について、意味が保たれていること（translation validation）を検査してください。検査が失敗したら、その組を残してください。」
-- **関連する頁：** [PR #54](https://github.com/thkt/ai-agent-knowledge/pull/54) の `notes/declare-proof-target-and-scope.md`（2026-12-05 時点では未マージ）は、モデルと本番の継ぎ目を誰が保証するかを問う。rein の公開 README は、Lean と Quint のモデルと TypeScript 実装の対応は手作業で確認する、と書く。変換のたびの検査は、その手作業を機械化する向きである（照合者の読み）。
+- **関連する頁：** [PR #54](https://github.com/thkt/nareji/pull/54) の `notes/declare-proof-target-and-scope.md`（2026-12-05 時点では未マージ）は、モデルと本番の継ぎ目を誰が保証するかを問う。rein の公開 README は、Lean と Quint のモデルと TypeScript 実装の対応は手作業で確認する、と書く。変換のたびの検査は、その手作業を機械化する向きである（照合者の読み）。
 - **参照：** [Pnueli、Siegel、Singerman の TACAS 1998 の論文](https://doi.org/10.1007/BFb0054170)、[Wikipedia の Compiler correctness の項](https://en.wikipedia.org/wiki/Compiler_correctness)（translation validation の説明を含む）
 
 #### partial redundancy elimination
@@ -850,7 +850,7 @@
   - 試食では同じ味なのに、レシピの表記だけが違うこと（区別しすぎ）
   - 試食では違う味なのに、レシピ上は同じと書かれていること（粗すぎ）
 - **指示の例：** 「Quint や Lean のモデルが、TypeScript 実装を観測して区別できる範囲とちょうど同じか（full abstraction に近いか）を議論してください。モデルだけが区別する対や、実装だけが区別する対があれば、それを例として残してください。」元の語は、表示的意味論と観測同値の一致を指す。モデルと実装の対応への当てはめは照合者の読みであり、同じ定理を述べているわけではない（未確認）。
-- **関連する頁：** [PR #54](https://github.com/thkt/ai-agent-knowledge/pull/54) と [PR #55](https://github.com/thkt/ai-agent-knowledge/pull/55)（どちらも 2026-12-05 時点では未マージ）。stuttering simulation の節。
+- **関連する頁：** [PR #54](https://github.com/thkt/nareji/pull/54) と [PR #55](https://github.com/thkt/nareji/pull/55)（どちらも 2026-12-05 時点では未マージ）。stuttering simulation の節。
 - **参照：** [Plotkin の 1977 年の論文](https://doi.org/10.1016/0304-3975(77)90044-5)、[Stanford Encyclopedia of Philosophy の Games, Full Abstraction and Full Completeness の項](https://plato.stanford.edu/entries/games-abstraction/)
 
 #### normalization by evaluation
@@ -917,7 +917,7 @@
   - 精密な体重と、範囲だけの表示で、「範囲表示が上限以下なら、精密な値も上限以下」と言えること
   - 詳細な予定と、午前・午後だけのカレンダーで、粗い側の空きが、詳しい側の空きを保証すること
 - **指示の例：** 「この静的解析や抽象化が健全であることを、Galois connection（抽象化と具体化の組）として書いてください。抽象側で性質が成り立てば、具体側でも成り立つことを明示してください。」
-- **関連する頁：** [PR #54](https://github.com/thkt/ai-agent-knowledge/pull/54) の `notes/declare-proof-target-and-scope.md`（2026-12-05 時点では未マージ）は、有界な検査の範囲を明示する話である。Galois connection そのものではないが、近似の保証の書き方として隣り合う。
+- **関連する頁：** [PR #54](https://github.com/thkt/nareji/pull/54) の `notes/declare-proof-target-and-scope.md`（2026-12-05 時点では未マージ）は、有界な検査の範囲を明示する話である。Galois connection そのものではないが、近似の保証の書き方として隣り合う。
 - **参照：** [Wikipedia の Galois connection の項](https://en.wikipedia.org/wiki/Galois_connection)、[Cousot と Cousot の POPL 1977 の論文](https://dl.acm.org/doi/10.1145/512950.512973)、[Wikipedia の Abstract interpretation の項](https://en.wikipedia.org/wiki/Abstract_interpretation)
 
 #### widening operators
@@ -956,7 +956,7 @@
   - 冊数の減る貸出だけで棚を空にする仕事は、いつか終わること
   - 残りページが、どの章の順で読んでも減り続ける本は、いつか読み終わること
 - **指示の例：** 「このループや再帰が止まることを、size-change termination の考え方で示してください。起こり得る呼び出しの列のどれでも、整礎な尺度で見て引数か測度が無限に減少することを書いてください。Verus で書くなら、その減少が `decreases` に表れているかを見てください。」Verus の `decreases` は整礎な減少を書く仕組みであり、size-change termination の判定アルゴリズムそのものではない。考え方として近い、という照合者の読みである。
-- **関連する頁：** [PR #54](https://github.com/thkt/ai-agent-knowledge/pull/54) の `notes/declare-proof-target-and-scope.md`（2026-12-05 時点では未マージ）は、Verus が本番の Rust のループの停止を検証する、という位置づけを書く。
+- **関連する頁：** [PR #54](https://github.com/thkt/nareji/pull/54) の `notes/declare-proof-target-and-scope.md`（2026-12-05 時点では未マージ）は、Verus が本番の Rust のループの停止を検証する、という位置づけを書く。
 - **参照：** [Lee、Jones、Ben-Amram の POPL 2001 の論文](https://doi.org/10.1145/360204.360210)
 
 ### 並行性
@@ -986,7 +986,7 @@ linearizability のカードは、上の @poteto の一覧にある。この投�
   - 別々の部屋の掃除は、順番を入れ替えても結果が同じなので、一つの順だけ確認すること
   - 共有しないファイルを編集する作業は、順を入れ替えても衝突しないので、代表の順だけ試すこと
 - **指示の例：** 「並行のテストは、すべての順序を並べず、dynamic partial-order reduction（DPOR）のように、衝突しない操作の入れ替えは省略してください。省略した順序と、実際に調べた順序を記録してください。」
-- **関連する頁：** [PR #51](https://github.com/thkt/ai-agent-knowledge/pull/51) の `notes/choosing-verifiers-by-failure-mode.md`（2026-12-03 時点では未マージ）。[PR #46](https://github.com/thkt/ai-agent-knowledge/pull/46) の `notes/formal-methods-dst-fuzzing-as-verifiers.md`（同日時点では未マージ）
+- **関連する頁：** [PR #51](https://github.com/thkt/nareji/pull/51) の `notes/choosing-verifiers-by-failure-mode.md`（2026-12-03 時点では未マージ）。[PR #46](https://github.com/thkt/nareji/pull/46) の `notes/formal-methods-dst-fuzzing-as-verifiers.md`（同日時点では未マージ）
 - **参照：** [Flanagan と Godefroid の POPL 2005 の論文](https://doi.org/10.1145/1040305.1040315)（[著者による PDF](https://patricegodefroid.github.io/public_psfiles/popl2005.pdf)）
 
 #### quorum intersection
@@ -4164,7 +4164,7 @@ Layout shift (CLS) は、既存のカードを参照する。
   - 炊飯器が蓋の締め忘れで加熱を始めないこと
   - 改札が不正な切符で閉まり、そのまま通さないこと
 - **指示の例：** 「検査が 1 件でも落ちたら、先に進まず止まってください。自働化であり、落ちた検査を無視して完了扱いにしないでください。」
-- **関連する頁：** [toyota-production-system.md](../sources/toyota-production-system.md) は、自働化を「異常で止めて不良を後ろへ流さない」と照合し、壊す前のテストが 1 件でも落ちたら非ゼロで終わる、という手元の決まりと向きが同じだ、と書く。[PR #48](https://github.com/thkt/ai-agent-knowledge/pull/48) の `notes/delegating-merge-approval-to-checks.md`（2026-12-03 時点では未マージ）は、検査が通ったらマージしてよいかを測り、確認を規則へ移す流れを考察する。落ちた検査で止まることは、その前提である。
+- **関連する頁：** [toyota-production-system.md](../sources/toyota-production-system.md) は、自働化を「異常で止めて不良を後ろへ流さない」と照合し、壊す前のテストが 1 件でも落ちたら非ゼロで終わる、という手元の決まりと向きが同じだ、と書く。[PR #48](https://github.com/thkt/nareji/pull/48) の `notes/delegating-merge-approval-to-checks.md`（2026-12-03 時点では未マージ）は、検査が通ったらマージしてよいかを測り、確認を規則へ移す流れを考察する。落ちた検査で止まることは、その前提である。
 
 ### ポカヨケ
 
@@ -4176,7 +4176,7 @@ Layout shift (CLS) は、既存のカードを参照する。
   - 電子レンジは、扉が開いていると始動しないこと
   - 薬の包装が、朝昼晩で形を変え、取り違えにくくしていること
 - **指示の例：** 「この確認を人の目に残さないでください。lint か ast-grep の規則にして、同じ誤りが入りにくいポカヨケにしてください。」
-- **関連する頁：** [PR #48](https://github.com/thkt/ai-agent-knowledge/pull/48) の `notes/delegating-merge-approval-to-checks.md`（2026-12-03 時点では未マージ）は、マージ前の確認を lint や ast-grep の規則に移し、次から確認不要にする流れを書く。同じ向きの既存頁は、[mape-k-lint-rules.md](mape-k-lint-rules.md) である。自働化が「異常で止まる」なら、ポカヨケは「異常が入りにくい形にする」側である。
+- **関連する頁：** [PR #48](https://github.com/thkt/nareji/pull/48) の `notes/delegating-merge-approval-to-checks.md`（2026-12-03 時点では未マージ）は、マージ前の確認を lint や ast-grep の規則に移し、次から確認不要にする流れを書く。同じ向きの既存頁は、[mape-k-lint-rules.md](mape-k-lint-rules.md) である。自働化が「異常で止まる」なら、ポカヨケは「異常が入りにくい形にする」側である。
 
 ### 横展開
 
@@ -4255,7 +4255,7 @@ Dan Shapiro のブログ記事「Search Smuggling」（2026-12-08）が名付け
 | 言葉を知らなければ、それを想像してエージェントに頼むこともできない | 出典の発言 | @poteto の投稿の趣旨である。測定は無い |
 | 投稿が挙げた 12 語は、依頼とレビューで名前として使える | 出典の発言と、照合者の説明 | 語の一覧は投稿による。定義と指示の例は照合者の説明で、未照合である |
 | 日本語の開発の現場にも、依頼とレビューで使える言葉がある | 推測 | 会話での方針に基づく。20 語は照合者が選んだ |
-| 自働化とポカヨケは、確認を検査へ移す流れと同じ向きである | 手元の資料と推測 | トヨタの頁と、[PR #48](https://github.com/thkt/ai-agent-knowledge/pull/48) の考察からの読みである。効果は測っていない |
+| 自働化とポカヨケは、確認を検査へ移す流れと同じ向きである | 手元の資料と推測 | トヨタの頁と、[PR #48](https://github.com/thkt/nareji/pull/48) の考察からの読みである。効果は測っていない |
 | この 20 語が、今の依頼とレビューに最も使いやすい | 推測 | 候補から絞った判断である。使わなかった語（枯れた技術、銀の弾丸、歩留まり、見える化など）は、必要になったら足せる |
 | 場面・要点・身近な例のカードは、後から語を足す型として使える | 推測 | 同じ 12 語の再掲の型に合わせた。効き目は測っていない |
 | @infinterenders の投稿が挙げた 29 語は、使う前に効果を断定できないので全部残す | 出典の発言と、会話での方針 | 投稿は語を列挙する。結びの要旨は、指示の出し方はその人の考え方と基準を映す、計算機科学では最低限のものだ、というものである。効果は未検証である |

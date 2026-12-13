@@ -66,7 +66,7 @@
 ## 照合の手順
 
 1. 頁を取得する：`scout fetch https://global.toyota/jp/company/vision-and-philosophy/production-system/`。
-2. 手元の PR を数える：`gh pr list --state open -R thkt/ai-agent-knowledge`。
+2. 手元の PR を数える：`gh pr list --state open -R thkt/nareji`。
 3. 止めてある Issue の状態を見る：`gh issue view 960 -R thkt/dotclaude` と `gh issue view 962 -R thkt/dotclaude`。
 4. 根拠の決まりと、止まる条件を読む：`gh issue view 959 -R thkt/dotclaude` と `gh issue view 253 -R thkt/feedback-loop`。
 
