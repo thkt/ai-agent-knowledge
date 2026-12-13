@@ -1,12 +1,12 @@
 # 画面の制約を、md の指示・静的 lint・HTML 検査・軽量ブラウザ・実ブラウザのどの層で守らせるか（2026-12）
 
-「1 画面の `main` 内にボタンは 2 つまで」のような画面の制約を、どの層の検査で守らせるかを整理した。5 つの層を、公式の README・文書・ソースで確かめた範囲で比べ、実画面の検証の優位性と落とし穴を書く。比較の結論は考察であり、手元では何も動かしていない。
+「1 画面の `main` 内にボタンは 2 つまで」のような画面の制約を、どの層の検査で守らせるかを整理した。5 つの層を、公式の README・文書・ソースで確かめた範囲で比べ、実画面の検証の優位性と落とし穴を書く。比較の結論は考察であり、手元では何も動かしていない。2026-12-13 に、軽量なブラウザの層に Kitesurf、実ブラウザの層に Flashwright を追記した。
 
 ## TL;DR
 
 - 制約を守らせる確かさは、md の指示 < コードの静的 lint < ビルド後の HTML の検査 < 実ブラウザの検証、の順に上がる、というのが考察の中心である（推測）。件数や構造は HTML の検査で足りる。実際の寸法、横はみ出し、可視判定は、レイアウトを計算するブラウザが要る。
 - 実画面の検証の強みは、複数のコンポーネント・条件分岐・ループが合成された最終の描画結果に対して、決定的に判定できることである。`.astro` のようなテンプレートの形式には依存しない。
-- 軽量なブラウザは「軽い実ブラウザ」とは限らない。Lightpanda は、`getBoundingClientRect` が近似の配置（faux layout）から値を返し、文字幅も一律の係数で測る（ソースで確認）。e2e の文書は、Lightpanda を「レイアウトエンジンが無い」と書く。寸法の検査には使わず、構造と状態の検査に使うのが筋である。Moli は `--layout` で実際のレイアウトを持つが、公開されたのは 2026-08 で新しい。
+- 軽量なブラウザは「軽い実ブラウザ」とは限らない。Lightpanda は、`getBoundingClientRect` が近似の配置（faux layout）から値を返し、文字幅も一律の係数で測る（ソースで確認）。e2e の文書は、Lightpanda を「レイアウトエンジンが無い」と書く。寸法の検査には使わず、構造と状態の検査に使うのが筋である。Moli は `--layout` で実際のレイアウトを持つが、公開されたのは 2026-08 で新しい。同じ独自エンジンの Kitesurf は、CSS のレイアウトとペイントまで行い、スクリーンショットと PDF を出せる（README）。ただし実験的で、実ブラウザとの一致は保証されていない。
 - ブラウザ不要の道具には限界がある。happy-dom の `getBoundingClientRect` は、中身が未実装（TODO）で空の矩形を返す。axe-core は、`color-contrast` が JSDOM で動かないと明記する。
 - 速度、メモリ、誤検知率、軽量ブラウザでの寸法の精度は、すべて未検証である。数字はどれも、各プロジェクトの自己申告か、別の資料の引用である。
 
@@ -29,6 +29,8 @@
 | html-validate | [html-validate/html-validate](https://github.com/html-validate/html-validate)（MIT）の README。GitHub は GitLab の複製である | 版は未確認 |
 | axe-core | [dequelabs/axe-core](https://github.com/dequelabs/axe-core)（MPL-2.0）の README、`doc/API.md`、`lib/rules/target-size.json` | v4.14.1（2026-11-16 20:52 JST） |
 | Playwright | [microsoft/playwright](https://github.com/microsoft/playwright) の `docs/src/browsers.md` | v1.66.0（2026-12-11 05:33 JST） |
+| Kitesurf | [kitesurf.dev](https://kitesurf.dev/)、[cloudflare/kitesurf](https://github.com/cloudflare/kitesurf)（Apache-2.0）の README、[Cloudflare の changelog](https://developers.cloudflare.com/changelog/post/2026-11-12-kitesurf-open-source) | changelog の日付は 2026-11-12（オープンソース化）。`main` は `7041854`（2026-12-12 18:41 JST） |
+| Flashwright | [flashwright.dev](https://flashwright.dev/)、[xcodebeast/flashwright](https://github.com/xcodebeast/flashwright)（Apache-2.0）の README | 最新のリリース `v1.64.1-flashwright.14`（2026-12-08 20:18 JST）。`main` は `90bac60`（2026-12-13 04:58 JST） |
 
 ## 5 つの層の比較
 
@@ -39,8 +41,8 @@
 | (1) md の指示（`AGENTS.md` など） | agent の判断 | 実行時のコストは無い。指示が長くなると読む量が増える | 無い。守るかは agent 次第 | 無い | 方針、好み、禁止の事前の案内 | 破っても止まらない。守ったかを機械で確かめられない |
 | (2) コードの静的 lint（Oxlint、[systomic](../sources/systomic.md)） | ソースコード | 軽い（コードの解析のみ） | ある | 読めるファイルの形式に縛られる。systomic は Oxlint の JS プラグインで、`.css` / `.scss` は Stylelint 側が受け持つ | 規約、ハードコードの値、コンポーネントの契約（許す prop、必須の親、必須の部品） | 最終の描画結果は見ない。条件分岐やループが合成された後の件数は数えにくい。Oxlint が `.astro` のテンプレートを読まない（手元の観察。手順は未記録で未検証） |
 | (3) ビルド後の HTML / DOM の検査（happy-dom、linkedom、html-validate、axe-core の一部） | ビルドで出た HTML | 軽い。ブラウザを起動しない | ある | 無い。出力の HTML を読む | 要素の件数、見出しの階層、`alt`・`type` などの属性、HTML の文法、DOM 構造に基づくアクセシビリティの規則 | CSS の計算、可視判定、寸法、配置は使えない。クライアントで JS が組み立てる画面は、実行しないと出ない |
-| (4) 軽量なヘッドレスブラウザ（Lightpanda、Moli） | JS を実行した後の DOM と、種類により近似または実際のレイアウト | ブラウザの中では軽い（各社の自己申告。未検証） | ある。ただし対応していない機能は失敗するか、近似になる | 無い。起動したアプリの画面を読む | JS 実行後の DOM、アクセシビリティツリー、操作の後の状態 | 寸法・配置・メディアの扱いが Chrome と違う。層の中で差が大きい（次の節） |
-| (5) 実ブラウザの検証（Playwright、e2e の既定の Chromium など） | 実際のブラウザが描画した画面 | 重い。ブラウザの取得と起動が要る。待ちが時間の大半を占める（[ypresto の発表](../sources/cost-of-the-dom-ypresto.md)） | ある。AI の手順を挟まない検証に限る | 無い。起動したアプリの画面を読む | 合成後の描画の不変条件、寸法、横はみ出し、可視判定、操作の動線 | 重さ、フォントや viewport による揺れ、「ボタン」の範囲の決め方で誤検知する |
+| (4) 軽量なヘッドレスブラウザ（Lightpanda、Moli、Kitesurf） | JS を実行した後の DOM と、種類により近似または実際のレイアウト | ブラウザの中では軽い（各社の自己申告。未検証） | ある。ただし対応していない機能は失敗するか、近似になる | 無い。起動したアプリの画面を読む | JS 実行後の DOM、アクセシビリティツリー、操作の後の状態 | 寸法・配置・メディアの扱いが Chrome と違う。層の中で差が大きい（次の節） |
+| (5) 実ブラウザの検証（Playwright、e2e の既定の Chromium、Playwright 互換の Flashwright など） | 実際のブラウザが描画した画面 | 重い。ブラウザの取得と起動が要る。待ちが時間の大半を占める（[ypresto の発表](../sources/cost-of-the-dom-ypresto.md)） | ある。AI の手順を挟まない検証に限る | 無い。起動したアプリの画面を読む | 合成後の描画の不変条件、寸法、横はみ出し、可視判定、操作の動線 | 重さ、フォントや viewport による揺れ、「ボタン」の範囲の決め方で誤検知する |
 
 ### 層ごとの確認事項
 
@@ -66,6 +68,16 @@
 - e2e の文書は、Lightpanda を「レイアウトエンジンが無い」と書く。Lightpanda の README とソースは「近似のレイアウト」を持つ。両方とも正しいと読める。近似であり、実際のブラウザの寸法ではない。
 - e2e の文書は、Lightpanda の使いどころを「画面の読み取りが多く、寸法は少ない」検査（スモークの流れ、フォーム、画面遷移、テキストと状態の確認）とする。実ブラウザの対象も設定に併記し、`e2e run --target` で選べると書く。
 
+**Kitesurf（2026-12-13 追記）**
+
+- 位置づけ: Rust 製のレイアウト・ペイント・ラスタライザを WebAssembly にして、Cloudflare Workers の上で動かす実験的なブラウザエンジンである。Chrome もブラウザのコンテナも要らない（README）。CDP を話すので、Playwright（`chromium.connectOverCDP`）、Puppeteer、`chrome-devtools-mcp` から操作できる（README と公式サイト）。HTML の解析・DOM・レイアウト・ペイントは Blitz、CSS は Stylo、ページの JS は Boa、文字と 2D の描画は Linebender のライブラリ、PDF は Krilla を組み合わせる（README の「Technology stack」）。
+- Lightpanda との違い: Kitesurf は DOM だけでなく、CSS のレイアウトとペイントまで行い、スクリーンショット、PDF、描画後の HTML を出せる（README と公式サイト）。上の表のとおり、Lightpanda のレイアウトは近似である。ただし、Kitesurf の寸法が Chromium とどれだけ一致するかは確かめていない。
+- 注意点:
+  - 実験的で、開発が続いていると changelog が書く。実ブラウザと完全に一致することは保証されていない。
+  - Cloudflare の上で動かすには、Dynamic Workers が要り、Workers Paid プランが必要である（README）。
+  - ローカルの実行（`wrangler dev`、Docker の image）は、ページの JS を `workerd` で動かす。`workerd` は強化されたサンドボックスではないので、信頼できないサイトを開かないよう README が警告する。Docker の image にも認証が無い。
+  - 配置先で挙動が変わる点がある。README は、image では CDP の評価が V8 で動き、Cloudflare の上では WebAssembly の中の Boa で動くと書く。実行時の WebAssembly のコンパイルも Cloudflare では止められるので、image で通るテストが Cloudflare で落ちることがある。
+
 **(5) 実ブラウザの検証と e2e**
 
 - e2e の web の engine は、Playwright の上に作られている（`@e2e-dev/web` の README。`playwright-core` を固定した版で依存する）。実ブラウザの検証は、素の Playwright と e2e のどちらでも書ける。
@@ -74,6 +86,11 @@
 - 公式の `examples/` に `with-astro`（Astro 7 の例）がある。フレームワークに依存せず、起動したアプリの画面を読む作りと読める。
 - e2e の CLI のテレメトリは、既定で有効で、`DO_NOT_TRACK=1` などで切れる。送るのは件数と版で、テストの内容は送らない、と文書は書く。
 - Playwright は、headless のときに、通常の Chromium の代わりに chromium headless shell を使い、取得の量を減らせる（`npx playwright install --only-shell`、`browsers.md`）。「Playwright は重い」の一部は、取得するブラウザの量である。時間の面は、待ちが大半で、CPU の時間では差が縮むことが [ypresto の発表](../sources/cost-of-the-dom-ypresto.md)にある。
+- **Flashwright（2026-12-13 追記）**: 実ブラウザ（Chromium）と既存のテストコードをそのまま使う、Playwright 互換のドロップインの置き換えである。Playwright 1.64.1 の fork で、`npm i -D @playwright/test@npm:flashwright-test` で置き換え、`npx playwright test` で動かす（README と公式サイト）。実ブラウザの忠実さを保ったまま、agent の再実行のループを速くする選択肢として (5) に置く。
+  - 速くする仕組み: worker ごとにブラウザの context を持ち回り、テストごとに新しい tab を渡して状態を戻す。操作と assertion は、backoff の timer ではなくページの変化に反応して確かめ直す。クリックのときにアニメーションの完了を待たない。worker の早めの起動、V8 の code cache などもある（公式サイト）。agent 向けには、CI の外で runner・worker・ブラウザを次の実行まで残す warm session と、決まった 500 ms ではなくページが落ち着いたら返す `playwright mcp --adaptive-settle` がある。
+  - 数字: 公式サイトは Playwright より 2〜4 倍速いと書き、warm session では TodoMVC の単体のテストの再実行が 72 ms（Playwright は 652 ms）とする。どちらも作者の benchmark で、未検証である。
+  - 注意点: 速くなるのは主に Chromium で、Firefox と WebKit は、worker ごとに tab を使い回す以外は Playwright の挙動のままである（公式サイト）。既定では、context の使い回し（`isolation: 'recycled'`）、アニメーションの完了を待たない（`waitForAnimations: false`）、idle のときの早めの失敗（`failFastWhenIdle: true`）、遅いテストからの実行順（`testOrder: 'longest-first'`）など、Playwright と挙動が違う。どれも設定で Playwright の挙動に戻せる。README は、Chromium で HTTP cache の使い回し（既定は無効）を有効にすると、cookie を消した後でも、同じ worker のテストの間で利用者ごとのページや API の応答が残りうると警告する。
+  - 寸法や可視判定の確かさは、中身が Chromium なので Playwright と同じと読める（推測）。速さと引き換えに変わるのは、上の待ち方と分離の挙動である。
 
 ## 実画面の検証の優位性
 
@@ -100,8 +117,8 @@
 | md の指示 | 最初から外しにくくする事前の案内。方針と好み |
 | 静的 lint | コードの規約、ハードコードの値、コンポーネントの契約（[systomic](../sources/systomic.md) など） |
 | ビルド後の HTML の検査 | 構造と件数で決まる不変条件（見出しの階層、`alt`、`main` 内の要素の件数など）。静的に HTML を吐く構成なら、ビルドの直後に全ページを見られる |
-| 軽量なブラウザ | JS を実行した後の DOM、アクセシビリティツリー、操作の後の状態。寸法が絡む検査には使わない |
-| 実ブラウザの検証 | 横はみ出し、タップ領域、可視判定、動線など、実際のレイアウトが要るものだけ。ページを開いて不変条件を確かめるだけなら、素の Playwright が軽い。AI に画面を辿らせたい、Web とモバイルを同じ仕組みで扱いたいときは e2e |
+| 軽量なブラウザ | JS を実行した後の DOM、アクセシビリティツリー、操作の後の状態。寸法が絡む検査には使わない。Kitesurf のようにレイアウトと描画まで行うものは、寸法の検査に使えるかを確かめてから判断する（未検証） |
+| 実ブラウザの検証 | 横はみ出し、タップ領域、可視判定、動線など、実際のレイアウトが要るものだけ。ページを開いて不変条件を確かめるだけなら、素の Playwright が軽い。再実行のループを速くしたいときは、Playwright 互換の Flashwright も候補になる（速さは作者の benchmark で未検証）。AI に画面を辿らせたい、Web とモバイルを同じ仕組みで扱いたいときは e2e |
 
 ## 調べて、採らなかったもの
 
@@ -111,8 +128,8 @@
 
 | 主張 | 根拠の種類 |
 | --- | --- |
-| 各道具の機能、制約、版、ライセンス、既定値 | 公式の README・文書・ソース（確認日 2026-12-13）。動かしてはいない |
-| 速度、メモリ、成功率の数字 | 各プロジェクトの自己申告。再計算も再現もしていない |
+| 各道具の機能、制約、版、ライセンス、既定値 | 公式の README・文書・ソース（確認日 2026-12-13）。動かしてはいない。Kitesurf と Flashwright も同じ（2026-12-13 追記） |
+| 速度、メモリ、成功率の数字 | 各プロジェクトの自己申告。再計算も再現もしていない。Flashwright の 2〜4 倍と 72 ms も、作者の benchmark である |
 | happy-dom の `getBoundingClientRect` が空を返すこと、Lightpanda の faux layout と文字幅の係数 | ソースの記述。実行して値を見てはいない |
 | 実画面の検証の優位性、落とし穴、多層構成の案 | 推測 |
 
@@ -124,10 +141,12 @@
 - Oxlint が `.astro` のテンプレートを読まないこと（手元の観察の再現手順が、この頁に無い）。
 - 「ボタンは 2 つまで」のような検査を、実際のアプリで書いたときの誤検知の出方。
 - html-validate の版、linkedom の npm の版。
+- Kitesurf のレイアウトと寸法が、実際の Chromium とどれだけ一致するか。Cloudflare の上と Docker の image で、結果が変わるか。
+- Flashwright の速さと、既定の挙動の違い（context の使い回し、アニメーションの完了を待たない）が、実際のテストの結果を変えるか。
 
 ## 見直す条件
 
-- Lightpanda か Moli が、レイアウトの精度を公式に示したとき。
+- Lightpanda、Moli、Kitesurf のいずれかが、レイアウトの精度を公式に示したとき。
 - 実際のアプリで、層ごとの検査を試したとき。
 - e2e の engine や cache の仕様が変わったとき。
 
