@@ -146,6 +146,8 @@ README と styling は、規則が Tailwind の class（`className`、`cn`、`cl
 
 | 頁 | 関係 |
 | --- | --- |
+| [Yusuke Kita が検査に移す前に決めること](kitasuke-human-judgment.md) | どの変更に規則を適用するかを先に決める。systomic なら、例外を認める部品と、引き続き違反を検出したい部品を対にして考えられる |
+| [Anthropic が人の確認を求める範囲を見直した事例](anthropic-pr-approval-outcomes.md) | 安全な変更まで止めすぎた事例。lint の例外を広げるときも、誤検出が減ったかと、必要な警告まで消えなかったかを分けて調べたい |
 | [承認を検査に任せるための計測と、確認を規則へ移す流れ](../notes/delegating-merge-approval-to-checks.md) | 人が確認していることを lint や ast-grep の規則へ移す流れ。systomic は、デザインの確認についての既製の移し先である |
 | [MAPE-K で lint ルールの採用と見直しを考える](../notes/mape-k-lint-rules.md) | lint ルールを、違反例と許容例で確かめてから採用する案。`examples/` の両方向の照合が同じ形である |
 | [poteto の講演「All Code Is Slop (Except Mine)」](all-code-is-slop-poteto-talk.md) | 投資の 4 層のうち 2 層目が静的な検査。コメントを lint のエラーメッセージに置き換えた話がある。systomic は、lint が読む入力としてコメントを使う |

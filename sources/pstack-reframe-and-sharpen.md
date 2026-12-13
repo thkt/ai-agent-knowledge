@@ -95,6 +95,7 @@
 
 - [名前で指せる言葉がなければ、エージェントに頼めない](../notes/vocabulary-for-asking-agents.md)は、平易な頼みを専門用語で言い直す用語集である。`/reframe` は、その語彙をエージェントに引き出させる側の仕組みに当たる。
 - [/in-your-own-words](./in-your-own-words-poteto.md)は、同じ pstack の、目的と問題を言い直させる skill である。`/reframe` が言葉を足すのに対し、`/in-your-own-words` は理解を確かめる。
+- [Pragmatic Partner](pragmatic-partner-neon.md) は、依頼を整理した後も、調査で分かった事実に照らして当初の制約を問い直す。頼み文を直して止まる二つのスキルと、判断を見直す時点が違う。
 - [poteto-mode の原則](./poteto-mode-principles.md)は、入口の skill が各 playbook でどう働くかの背景である。
 
 ## 限界
