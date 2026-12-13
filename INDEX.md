@@ -140,6 +140,7 @@ CI が遅いときは、どのテストを走らせるかと、各テストを�
 - 出典　[Elephant-Goldfish で設計文書の伝わり方を試す](sources/elephant-goldfish-model.md)
 - 出典　[Hill-Climb で改善を採用する条件](sources/hill-climb.md)
 - 出典　[Addy Osmani のスキルを開発工程に割り当てる](sources/addyosmani-agent-skills.md)
+- 検証　[依頼にある3条件を指示にも書くか、合格数と使用量で判断する](knowledge/cantle-brief-per-success.md)
 - 出典　[同じモデルで計画・作業・検証の分け方を比べる](sources/team-harness-briefs-and-verifier-movez.md)
 
 ## モデルと依頼文を選ぶ
